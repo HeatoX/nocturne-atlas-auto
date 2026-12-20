@@ -1,4 +1,4 @@
-"""Nocturne Atlas — Autonomous $0 Sleep Documentary & Nocturnal Shorts Engine (English US/UK)."""
+﻿"""Nocturne Atlas — Autonomous $0 Sleep Documentary & Nocturnal Shorts Engine (English US/UK)."""
 
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ def _call_gemini_json(prompt: str, temperature: float = 0.7) -> Dict[str, Any]:
         for model_id in ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"):
             for key in keys:
                 try:
-                    client = genai.Client(api_key=key)
+                    client = genai.Client(api_key=key, http_options={"api_version": "v1beta"})
                     resp = client.models.generate_content(
                         model=model_id,
                         contents=prompt,

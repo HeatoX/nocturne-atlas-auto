@@ -1,4 +1,4 @@
-"""Super Analista IA Diario — NOCTURNE ATLAS (@NocturneAtlas)."""
+﻿"""Super Analista IA Diario — NOCTURNE ATLAS (@NocturneAtlas)."""
 
 from __future__ import annotations
 
@@ -75,7 +75,7 @@ def _gemini_optimize(payload: Dict[str, Any]) -> Dict[str, Any]:
     for model_id in ("gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"):
         for key in keys:
             try:
-                client = genai.Client(api_key=key)
+                client = genai.Client(api_key=key, http_options={"api_version": "v1beta"})
                 resp = client.models.generate_content(model=model_id, contents=prompt, config=types.GenerateContentConfig(temperature=0.4, response_mime_type="application/json"))
                 txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", (getattr(resp, "text", "") or "").strip(), flags=re.I)
                 if txt:
