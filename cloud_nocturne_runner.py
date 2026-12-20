@@ -15,13 +15,13 @@ from typing import Any, Dict, List, Optional
 import requests
 
 from sleep_engine import (
-    build_simple_srt,
-    fetch_nocturne_image,
+    build_synced_sleep_srt,
+    fetch_nocturne_cinema_clips,
     generate_sleep_documentary_script,
     generate_sleep_short_script,
     generate_sleep_thumbnail,
     mix_sleep_audio_master,
-    render_sleep_video,
+    render_sleep_cinema_video,
     synthesize_sleep_voice,
 )
 from topics_catalog import SLEEP_TOPICS
@@ -191,19 +191,12 @@ def main() -> None:
         chapters = pkg["chapters"]
         full_narration = "\n\n".join(c["narration"] for c in chapters)
         voice_mp3 = synthesize_sleep_voice(full_narration, out_dir / "voice.mp3", is_short=False)
-        audio_m4a, total_dur = mix_sleep_audio_master(voice_mp3, out_dir / "master.m4a", tail_ambient_sec=90)
+        audio_m4a, total_dur, voice_dur = mix_sleep_audio_master(voice_mp3, out_dir / "master.m4a", tail_ambient_sec=90)
+        srt_file = build_synced_sleep_srt(full_narration, voice_dur, out_dir / "sleep_subs.srt", words_per_line=9)
 
-        prompts: List[str] = []
-        for c in chapters:
-            prompts.extend((c.get("visual_prompts") or [])[:3])
-        prompts = prompts[:18] or [topic["title"]] * 12
-
-        imgs: List[Path] = []
-        for i, pr in enumerate(prompts, 1):
-            imgs.append(fetch_nocturne_image(pr, out_dir / f"img_{i:02d}.jpg", 1280, 720, seed_base + i * 31))
-
-        video_mp4 = render_sleep_video(imgs, audio_m4a, total_dur, out_dir / "nocturne_sleep_doc.mp4", 1280, 720)
-        thumb_jpg = generate_sleep_thumbnail(imgs[0], pkg.get("thumbnail_headline") or topic["title"], out_dir / "thumb.jpg", int(round(total_dur / 60)))
+        clips = fetch_nocturne_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "deep_space"), out_dir / "clips", 1280, 720, count=10)
+        video_mp4, thumb_bg = render_sleep_cinema_video(clips, audio_m4a, total_dur, out_dir / "nocturne_sleep_doc.mp4", srt_file, 1280, 720)
+        thumb_jpg = generate_sleep_thumbnail(thumb_bg, pkg.get("thumbnail_headline") or topic["title"], out_dir / "thumb.jpg", int(round(total_dur / 60)))
 
         yt_title = pkg.get("youtube_title") or f"{topic['title']} | History to Fall Asleep To"
         yt_desc = (
@@ -223,12 +216,11 @@ def main() -> None:
         pkg = generate_sleep_short_script(topic)
         narration = pkg["narration"]
         voice_mp3 = synthesize_sleep_voice(narration, out_dir / "voice_short.mp3", is_short=True)
-        audio_m4a, total_dur = mix_sleep_audio_master(voice_mp3, out_dir / "master_short.m4a", tail_ambient_sec=3)
-        srt_file = build_simple_srt(narration, total_dur, out_dir / "subs.srt")
+        audio_m4a, total_dur, voice_dur = mix_sleep_audio_master(voice_mp3, out_dir / "master_short.m4a", tail_ambient_sec=3)
+        srt_file = build_synced_sleep_srt(narration, voice_dur, out_dir / "subs.srt", words_per_line=7)
 
-        prompts = (pkg.get("visual_prompts") or [])[:6] or [topic["title"]] * 6
-        imgs = [fetch_nocturne_image(pr, out_dir / f"simg_{i:02d}.jpg", 720, 1280, seed_base + i * 19) for i, pr in enumerate(prompts, 1)]
-        video_mp4 = render_sleep_video(imgs, audio_m4a, total_dur, out_dir / "nocturne_short.mp4", 720, 1280, srt_path=srt_file)
+        clips = fetch_nocturne_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "deep_space"), out_dir / "clips_s", 720, 1280, count=5)
+        video_mp4, _ = render_sleep_cinema_video(clips, audio_m4a, total_dur, out_dir / "nocturne_short.mp4", srt_file, 720, 1280)
 
         yt_title = pkg.get("youtube_title") or f"{topic['title'][:58]} #SleepStories #Shorts"
         if "#shorts" not in yt_title.lower():
