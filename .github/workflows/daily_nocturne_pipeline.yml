@@ -1,0 +1,79 @@
+name: Nocturne Atlas — Piloto Automático ($0)
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "long (Sleep Documentary 25-30m) o short (Nocturnal Short 60s)"
+        required: false
+        default: "short"
+      title:
+        description: "Tema específico opcional"
+        required: false
+        default: ""
+      upload_youtube:
+        description: "Subir automáticamente a @NocturneAtlas"
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+
+jobs:
+  produce-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg & fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install Python dependencies
+        run: pip install -q -r requirements.txt
+
+      - name: Decode YouTube OAuth token
+        env:
+          YOUTUBE_TOKEN_B64: ${{ secrets.YOUTUBE_TOKEN_B64 }}
+        run: |
+          mkdir -p brain
+          if [ -n "$YOUTUBE_TOKEN_B64" ]; then
+            echo "$YOUTUBE_TOKEN_B64" | base64 -d > brain/youtube_token.json
+          fi
+
+      - name: Run Nocturne Atlas Autonomous Studio
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY_1: ${{ secrets.GEMINI_API_KEY_1 }}
+          GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+          GEMINI_API_KEY_3: ${{ secrets.GEMINI_API_KEY_3 }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          YOUTUBE_PRIVACY: "public"
+        run: |
+          MODE="${{ github.event.inputs.mode || 'short' }}"
+          EXTRA=""
+          if [ "${{ github.event.inputs.upload_youtube || 'true' }}" = "true" ]; then
+            EXTRA="--upload-youtube"
+          fi
+          if [ -n "${{ github.event.inputs.title }}" ]; then
+            python cloud_nocturne_runner.py --mode "$MODE" --title "${{ github.event.inputs.title }}" $EXTRA
+          else
+            python cloud_nocturne_runner.py --mode "$MODE" $EXTRA
+          fi
+
+      - name: Save state.json
+        run: |
+          git config user.name "nocturne-atlas-bot"
+          git config user.email "bot@nocturne-atlas.auto"
+          git add brain/state.json || true
+          git diff --staged --quiet || (git commit -m "chore: update Nocturne Atlas state" && git pull --rebase --autostash origin main && git push)
