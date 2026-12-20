@@ -152,7 +152,7 @@ def _sanitize_for_sleep_tts(text: str) -> str:
 async def _edge_tts_chunk(text: str, out_mp3: Path, voice: str, rate: str, pitch: str) -> None:
     import edge_tts
     comm = edge_tts.Communicate(text, voice=voice, rate=rate, pitch=pitch)
-    await comm.save(str(out_mp3))
+    await asyncio.wait_for(comm.save(str(out_mp3)), timeout=180)
 
 
 def synthesize_sleep_voice(text: str, out_mp3: Path, is_short: bool = False) -> Path:

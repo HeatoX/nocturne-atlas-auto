@@ -118,8 +118,16 @@ def _upload_to_youtube(
     media = MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
     resp = None
+    fails = 0
     while resp is None:
-        _, resp = req.next_chunk()
+        try:
+            _, resp = req.next_chunk()
+        except Exception as exc:
+            fails += 1
+            if fails > 6:
+                raise
+            logger.warning("Upload chunk retry %d: %s", fails, str(exc)[:120])
+            time.sleep(5 * fails)
     vid = resp["id"]
     url = f"https://youtu.be/{vid}"
     logger.info("✅ Uploaded to YouTube: %s", url)
