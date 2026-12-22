@@ -5,7 +5,7 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 
 ROOT = Path(__file__).resolve().parent
 TOKEN_FILE = ROOT / "brain" / "youtube_token.json"
-CLIENT_SECRETS = Path(r"C:\Users\PABLO\Desktop\Monopolio Cero\brain\client_secrets.json")
+CLIENT_SECRETS = Path(r"C:\Users\PABLO\Desktop\CANALYOUTUBE\KidStoryBot\client_secrets.json")
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",

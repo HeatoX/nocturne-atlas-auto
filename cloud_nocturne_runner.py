@@ -167,13 +167,11 @@ def _notify_telegram(title: str, url: str, mode: str, dur_min: float) -> None:
     if url:
         msg += f"🔗 {url}"
     try:
-        requests.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
-            json={"chat_id": chat_id, "text": msg, "parse_mode": "Markdown"},
-            timeout=25,
-        )
-    except Exception:
-        pass
+        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json={"chat_id": chat_id, "text": msg, "parse_mode": "Markdown"}, timeout=25)
+        if r.status_code != 200:
+            requests.post(f"https://api.telegram.org/bot{token}/sendMessage", json={"chat_id": chat_id, "text": msg.replace("*", "")}, timeout=25)
+    except Exception as exc:
+        logger.warning("Telegram error: %s", exc)
 
 
 def main() -> None:
