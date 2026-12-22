@@ -73,6 +73,22 @@ def _pick_fresh_topic(state: Dict[str, Any], forced_title: str = "") -> Dict[str
     used = list(state.get("used_titles", [])) + list(state.get("published_youtube_titles", []))
     fresh = [t for t in SLEEP_TOPICS if not _is_used(t["title"], used)]
     if fresh:
+        try:
+            _gb_p = ROOT / "brain" / "growth_brain.json"
+            if _gb_p.is_file():
+                _rec = json.loads(_gb_p.read_text(encoding="utf-8")).get("ai_recommendations") or {}
+                _win = {w.lower() for s in (_rec.get("topics_to_double_down") or []) for w in re.findall(r"[a-zA-Z]{4,}", str(s))}
+                _bad = {w.lower() for s in (_rec.get("angles_to_avoid") or []) for w in re.findall(r"[a-zA-Z]{4,}", str(s))}
+                if _win or _bad:
+                    scored = []
+                    for item in fresh:
+                        tw = {w.lower() for w in re.findall(r"[a-zA-Z]{4,}", f"{item.get('title','')} {item.get('pillar','')} {item.get('hook','')}")}
+                        scored.append((max(0.2, 1.0 + 2.2 * len(tw & _win) - 0.8 * len(tw & _bad)), item))
+                    scored.sort(key=lambda x: x[0], reverse=True)
+                    top = scored[:5]
+                    return random.choices([x[1] for x in top], weights=[x[0] for x in top], k=1)[0]
+        except Exception:
+            pass
         return random.choice(fresh)
     return random.choice(SLEEP_TOPICS)
 

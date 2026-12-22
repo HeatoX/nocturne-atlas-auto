@@ -51,6 +51,7 @@ def _load_growth_directives() -> str:
             "\nDAILY AUDIENCE INTELLIGENCE (APPLY TO TITLE & OPENING):\n"
             f"- Winning title formulas: {rec.get('winning_title_formulas', [])}\n"
             f"- Topics to double down on: {rec.get('topics_to_double_down', [])}\n"
+            f"- Thumbnail CTR guidelines: {rec.get('thumbnail_guidelines', [])}\n"
             f"- Angles to avoid: {rec.get('angles_to_avoid', [])}\n"
         )
     except Exception:
