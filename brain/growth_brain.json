@@ -1,52 +1,53 @@
 {
-  "updated_at": "2026-12-21T01:04:37",
+  "updated_at": "2026-12-22T01:06:30",
   "channel": "NOCTURNE ATLAS",
   "subscribers": 1,
   "delta_subs": 0,
-  "total_views": 0,
-  "delta_views": 0,
-  "video_count": 4,
+  "total_views": 341,
+  "delta_views": 341,
+  "video_count": 5,
   "top_videos": [
     {
-      "id": "DG2vnzEMUZA",
-      "title": "Inside a Silent Roman Bathhouse #SleepStories #Shorts",
-      "views": 49,
-      "likes": 2,
-      "score": 73
+      "id": "4ge7BuJx6WY",
+      "title": "Inside a Silent Viking Longhouse #SleepStories #Shorts",
+      "views": 234,
+      "likes": 7,
+      "score": 318
     },
     {
       "id": "RyslHwlrx68",
       "title": "Wayfinding by Starlight in Ancient Polynesia #SleepStories #Shorts",
-      "views": 27,
+      "views": 57,
       "likes": 2,
-      "score": 51
+      "score": 81
     },
     {
-      "id": "6c4s8h4M2zw",
-      "title": "Stonehenge & Avebury at Midnight | Ancient Sleep Documentary",
-      "views": 4,
-      "likes": 0,
-      "score": 4
+      "id": "DG2vnzEMUZA",
+      "title": "Inside a Silent Roman Bathhouse #SleepStories #Shorts",
+      "views": 52,
+      "likes": 2,
+      "score": 76
     }
   ],
   "analytics_v2": {
-    "available": false,
+    "available": true,
     "countries": [],
     "traffic_sources": [],
-    "avg_retention_pct": null,
-    "watch_hours_28d": null,
-    "subs_gained_28d": null
+    "avg_retention_pct": 0.0,
+    "watch_hours_28d": 0.0,
+    "subs_gained_28d": 0,
+    "views_28d": 0
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "[Lugar Histórico] at Midnight | Ancient Sleep Documentary",
-      "Inside a Silent [Lugar Histórico] #SleepStories #Shorts",
-      "Wayfinding by Starlight in [Civilización Antiguo] #SleepStories"
+      "Inside a Silent [Lugar Histórico] | Deep Sleep & Ambient History",
+      "[Fenómeno / Rutina Nocturna] in Ancient [Civilización] for Sleep",
+      "Fall Asleep Inside [Entorno Antiguo / Refugio Histórico]"
     ],
     "thumbnail_guidelines": [
-      "Usar paleta de colores nocturna y oscura (azules profundos y negros)",
-      "Incluir un punto focal iluminado tenuemente con fuego o estrellas",
-      "Evitar textos grandes y saturados; priorizar la atmósfera minimalista"
+      "Iluminación nocturna ultra cálida (fuego tenue, antorchas o luz lunar suave) que induzca calma inmediata.",
+      "Composición limpia sin rostros agresivos ni saturación; planos inmersivos en primera persona.",
+      "Texto nulo o minimalista (máximo 2-3 palabras en tono sepia tenue) para reforzar la atmósfera de sueño."
     ],
     "recommended_hashtags": [
       "#SleepStories",
@@ -56,16 +57,16 @@
       "#NocturneAtlas"
     ],
     "topics_to_double_down": [
-      "Baños y termas romanas nocturnas",
-      "Navegación estelar en polinesia antigua",
-      "Megalitos y monumentos antiguos bajo la luz de la luna"
+      "Refugios nórdicos y vidas invernales (Viking Longhouse demostró el mayor engagement orgánico).",
+      "Navegación estelar y cosmología antigua (astronomía polinesia y mesopotámica para dormir).",
+      "Espacios de relajación en la antigüedad (termas romanas, templos de incubación del sueño en Grecia)."
     ],
     "angles_to_avoid": [
-      "Enfoques ruidosos con acción o batallas históricas",
-      "Narrativas de terror o misterios sin resolver que alteren el sueño"
+      "Narrativas de batallas o conflictos bélicos con audio dinámico que interrumpan el trance de sueño.",
+      "Títulos abstractos que no sitúen físicamente al oyente 'dentro' de un lugar inmersivo."
     ],
-    "estimated_monetization_date": "Jun–Ago 2026",
-    "estimated_monthly_usd": "$200–$600 USD/mes",
-    "daily_action_summary": "Publica 1 Short diario y un documental semanal optimizado para inducción al sueño."
+    "estimated_monetization_date": "Nov 2026 – Feb 2027",
+    "estimated_monthly_usd": "$500–$1,400 USD/mes",
+    "daily_action_summary": "Publica 1 Short diario refinando el gancho inmersivo de 'Inside a Silent...' y prepara el primer formato largo."
   }
 }
