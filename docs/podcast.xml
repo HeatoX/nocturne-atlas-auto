@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0">
+  <channel>
+    <title>Nocturne Atlas — Calm History &amp; Space Sleep Stories</title>
+    <link>https://www.youtube.com/@NocturneAtlasWorld</link>
+    <description>Calm, slow-paced nocturnal documentaries about ancient history, forgotten civilizations, and deep space engineered to help you fall asleep peacefully.</description>
+    <language>en-us</language>
+    <copyright>© 2026 Nocturne Atlas</copyright>
+    <lastBuildDate>Wed, 23 Dec 2026 00:34:30 +0000</lastBuildDate>
+    <atom:link href="https://heatox.github.io/nocturne-atlas-auto/podcast.xml" rel="self" type="application/rss+xml"/>
+    <itunes:author>Nocturne Atlas</itunes:author>
+    <itunes:summary>Calm, slow-paced nocturnal documentaries about ancient history, forgotten civilizations, and deep space engineered to help you fall asleep peacefully.</itunes:summary>
+    <itunes:type>episodic</itunes:type>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:image href="https://heatox.github.io/nocturne-atlas-auto/cover.jpg"/>
+    <image>
+      <url>https://heatox.github.io/nocturne-atlas-auto/cover.jpg</url>
+      <title>Nocturne Atlas — Calm History &amp; Space Sleep Stories</title>
+      <link>https://www.youtube.com/@NocturneAtlasWorld</link>
+    </image>
+    <itunes:owner>
+      <itunes:name>Nocturne Atlas</itunes:name>
+      <itunes:email>pablogonzalez1515@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:category text="History"/>
+  </channel>
+</rss>
