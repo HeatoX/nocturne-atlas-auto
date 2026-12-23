@@ -28,9 +28,6 @@ PODCAST_NETWORK: List[Dict[str, Any]] = [
     {"name": "Nocturne Atlas", "emoji": "🌙", "repo": "HeatoX/nocturne-atlas-auto", "rss": "https://heatox.github.io/nocturne-atlas-auto/podcast.xml", "cpm": 22.0},
     {"name": "Obsidian Mind", "emoji": "♟️", "repo": "HeatoX/obsidian-mind-auto", "rss": "https://heatox.github.io/obsidian-mind-auto/podcast.xml", "cpm": 20.0},
     {"name": "Vitalis Lab", "emoji": "🧬", "repo": "HeatoX/vitalis-lab-auto", "rss": "https://heatox.github.io/vitalis-lab-auto/podcast.xml", "cpm": 25.0},
-    {"name": "Velvet Rain Radio", "emoji": "🌧️", "repo": "HeatoX/velvet-rain-radio-auto", "rss": "https://heatox.github.io/velvet-rain-radio-auto/podcast.xml", "cpm": 15.0},
-    {"name": "Malecón Oficial", "emoji": "🎸", "repo": "HeatoX/malecon-oficial-auto", "rss": "https://heatox.github.io/malecon-oficial-auto/podcast.xml", "cpm": 6.0},
-    {"name": "ZukuBum Kids", "emoji": "🦕", "repo": "HeatoX/zukubum-kids-auto", "rss": "https://heatox.github.io/zukubum-kids-auto/podcast.xml", "cpm": 5.0},
 ]
 
 
