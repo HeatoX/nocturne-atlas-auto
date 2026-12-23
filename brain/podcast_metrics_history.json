@@ -1,0 +1,41 @@
+{
+  "snapshots": [
+    {
+      "date": "2026-12-23",
+      "total_episodes": 6,
+      "total_downloads": 21,
+      "shows": [
+        {
+          "name": "Nocturne Atlas",
+          "episodes": 1,
+          "downloads": 4
+        },
+        {
+          "name": "Obsidian Mind",
+          "episodes": 1,
+          "downloads": 4
+        },
+        {
+          "name": "Vitalis Lab",
+          "episodes": 1,
+          "downloads": 4
+        },
+        {
+          "name": "Velvet Rain Radio",
+          "episodes": 1,
+          "downloads": 4
+        },
+        {
+          "name": "Malecón Oficial",
+          "episodes": 1,
+          "downloads": 4
+        },
+        {
+          "name": "ZukuBum Kids",
+          "episodes": 1,
+          "downloads": 1
+        }
+      ]
+    }
+  ]
+}
