@@ -6,7 +6,7 @@
     <description>Calm, slow-paced nocturnal documentaries about ancient history, forgotten civilizations, and deep space engineered to help you fall asleep peacefully.</description>
     <language>en-us</language>
     <copyright>© 2026 Nocturne Atlas</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 00:34:30 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:45:58 +0000</lastBuildDate>
     <atom:link href="https://heatox.github.io/nocturne-atlas-auto/podcast.xml" rel="self" type="application/rss+xml"/>
     <itunes:author>Nocturne Atlas</itunes:author>
     <itunes:summary>Calm, slow-paced nocturnal documentaries about ancient history, forgotten civilizations, and deep space engineered to help you fall asleep peacefully.</itunes:summary>
@@ -23,5 +23,22 @@
       <itunes:email>pablogonzalez1515@gmail.com</itunes:email>
     </itunes:owner>
     <itunes:category text="History"/>
+    <item>
+      <title>Welcome to Nocturne Atlas — Official Trailer</title>
+      <description>Official welcome trailer for Nocturne Atlas. Calm history and deep space sleep stories every week.
+
+Watch the full video on YouTube: https://www.youtube.com/@NocturneAtlasWorld</description>
+      <itunes:summary>Official welcome trailer for Nocturne Atlas. Calm history and deep space sleep stories every week.
+
+Watch the full video on YouTube: https://www.youtube.com/@NocturneAtlasWorld</itunes:summary>
+      <pubDate>Wed, 23 Dec 2026 00:45:58 +0000</pubDate>
+      <guid isPermaLink="false">nocturne-atlas-20261223_0045-Welcome_to_Nocturne_Atla</guid>
+      <enclosure url="https://github.com/HeatoX/nocturne-atlas-auto/releases/download/podcast-audio/ep_20261223_0045_Welcome_to_Nocturne_Atlas_Official_Trailer.mp3" length="322438" type="audio/mpeg"/>
+      <itunes:duration>00:00:22</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://heatox.github.io/nocturne-atlas-auto/cover.jpg"/>
+      <link>https://www.youtube.com/@NocturneAtlasWorld</link>
+    </item>
   </channel>
 </rss>
