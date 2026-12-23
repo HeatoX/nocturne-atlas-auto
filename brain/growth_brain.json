@@ -1,53 +1,85 @@
 {
-  "updated_at": "2026-12-22T01:06:30",
+  "updated_at": "2026-12-23T01:05:08",
   "channel": "NOCTURNE ATLAS",
   "subscribers": 1,
   "delta_subs": 0,
-  "total_views": 341,
-  "delta_views": 341,
-  "video_count": 5,
+  "total_views": 456,
+  "delta_views": 115,
+  "video_count": 7,
   "top_videos": [
     {
       "id": "4ge7BuJx6WY",
       "title": "Inside a Silent Viking Longhouse #SleepStories #Shorts",
-      "views": 234,
+      "views": 239,
       "likes": 7,
-      "score": 318
+      "score": 323
+    },
+    {
+      "id": "OubNNIPrTco",
+      "title": "Inside a Silent Machu Picchu #SleepStories #Shorts",
+      "views": 108,
+      "likes": 4,
+      "score": 156
     },
     {
       "id": "RyslHwlrx68",
       "title": "Wayfinding by Starlight in Ancient Polynesia #SleepStories #Shorts",
-      "views": 57,
+      "views": 58,
       "likes": 2,
-      "score": 81
-    },
-    {
-      "id": "DG2vnzEMUZA",
-      "title": "Inside a Silent Roman Bathhouse #SleepStories #Shorts",
-      "views": 52,
-      "likes": 2,
-      "score": 76
+      "score": 82
     }
   ],
   "analytics_v2": {
     "available": true,
-    "countries": [],
-    "traffic_sources": [],
-    "avg_retention_pct": 0.0,
-    "watch_hours_28d": 0.0,
-    "subs_gained_28d": 0,
-    "views_28d": 0
+    "countries": [
+      {
+        "country": "US",
+        "views": 303,
+        "ret_pct": 38.5
+      }
+    ],
+    "traffic_sources": [
+      {
+        "source": "SHORTS",
+        "views": 299,
+        "ret_pct": 36.3
+      },
+      {
+        "source": "YT_SEARCH",
+        "views": 17,
+        "ret_pct": 210.8
+      },
+      {
+        "source": "YT_OTHER_PAGE",
+        "views": 16,
+        "ret_pct": 77.0
+      },
+      {
+        "source": "NO_LINK_OTHER",
+        "views": 3,
+        "ret_pct": 19.5
+      },
+      {
+        "source": "SUBSCRIBER",
+        "views": 1,
+        "ret_pct": 2.0
+      }
+    ],
+    "avg_retention_pct": 41.8,
+    "watch_hours_28d": 1.9,
+    "subs_gained_28d": 1,
+    "views_28d": 337
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Inside a Silent [Lugar Histórico] | Deep Sleep & Ambient History",
-      "[Fenómeno / Rutina Nocturna] in Ancient [Civilización] for Sleep",
-      "Fall Asleep Inside [Entorno Antiguo / Refugio Histórico]"
+      "Inside a Silent [Ubicación Histórica] #SleepStories #Shorts",
+      "Wayfinding by Starlight in Ancient [Civilización] #SleepStories #Shorts",
+      "Resting Within the Walls of [Monumento Antiguo] #SleepStories #Shorts"
     ],
     "thumbnail_guidelines": [
-      "Iluminación nocturna ultra cálida (fuego tenue, antorchas o luz lunar suave) que induzca calma inmediata.",
-      "Composición limpia sin rostros agresivos ni saturación; planos inmersivos en primera persona.",
-      "Texto nulo o minimalista (máximo 2-3 palabras en tono sepia tenue) para reforzar la atmósfera de sueño."
+      "Usar imágenes oscuras, nocturnas y atmosféricas con baja saturación",
+      "Incluir un punto focal iluminado tenuemente (como una hoguera o estrellas)",
+      "Evitar textos grandes y saturados; mantener la estética minimalista y relajante"
     ],
     "recommended_hashtags": [
       "#SleepStories",
@@ -57,16 +89,16 @@
       "#NocturneAtlas"
     ],
     "topics_to_double_down": [
-      "Refugios nórdicos y vidas invernales (Viking Longhouse demostró el mayor engagement orgánico).",
-      "Navegación estelar y cosmología antigua (astronomía polinesia y mesopotámica para dormir).",
-      "Espacios de relajación en la antigüedad (termas romanas, templos de incubación del sueño en Grecia)."
+      "Viviendas y refugios de la antigüedad (vikingos, incas)",
+      "Navegación estelar y exploración de pueblos antiguos",
+      "Filosofía estoica y espacios silenciosos nocturnos"
     ],
     "angles_to_avoid": [
-      "Narrativas de batallas o conflictos bélicos con audio dinámico que interrumpan el trance de sueño.",
-      "Títulos abstractos que no sitúen físicamente al oyente 'dentro' de un lugar inmersivo."
+      "Narrativas de ritmo rápido o con sobrecarga de datos históricos",
+      "Batallas y conflictos bélicos altos que impidan conciliar el sueño"
     ],
-    "estimated_monetization_date": "Nov 2026 – Feb 2027",
-    "estimated_monthly_usd": "$500–$1,400 USD/mes",
-    "daily_action_summary": "Publica 1 Short diario refinando el gancho inmersivo de 'Inside a Silent...' y prepara el primer formato largo."
+    "estimated_monetization_date": "Dic 2028 – Feb 2029",
+    "estimated_monthly_usd": "$320 – $560 USD/mes",
+    "daily_action_summary": "Publica 1 Short nocturno diario sobre refugios antiguos y revisa las fuentes de tráfico."
   }
 }
