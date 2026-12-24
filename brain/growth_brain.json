@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-12-23T01:05:08",
+  "updated_at": "2026-12-24T01:04:38",
   "channel": "NOCTURNE ATLAS",
   "subscribers": 1,
   "delta_subs": 0,
-  "total_views": 456,
-  "delta_views": 115,
-  "video_count": 7,
+  "total_views": 485,
+  "delta_views": 29,
+  "video_count": 8,
   "top_videos": [
     {
       "id": "4ge7BuJx6WY",
       "title": "Inside a Silent Viking Longhouse #SleepStories #Shorts",
-      "views": 239,
+      "views": 245,
       "likes": 7,
-      "score": 323
+      "score": 329
     },
     {
       "id": "OubNNIPrTco",
       "title": "Inside a Silent Machu Picchu #SleepStories #Shorts",
-      "views": 108,
+      "views": 109,
       "likes": 4,
-      "score": 156
+      "score": 157
     },
     {
       "id": "RyslHwlrx68",
@@ -34,25 +34,25 @@
     "countries": [
       {
         "country": "US",
-        "views": 303,
-        "ret_pct": 38.5
+        "views": 398,
+        "ret_pct": 46.2
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 299,
-        "ret_pct": 36.3
+        "views": 393,
+        "ret_pct": 44.4
       },
       {
         "source": "YT_SEARCH",
-        "views": 17,
-        "ret_pct": 210.8
+        "views": 35,
+        "ret_pct": 49.6
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 16,
-        "ret_pct": 77.0
+        "views": 18,
+        "ret_pct": 69.8
       },
       {
         "source": "NO_LINK_OTHER",
@@ -65,21 +65,21 @@
         "ret_pct": 2.0
       }
     ],
-    "avg_retention_pct": 41.8,
-    "watch_hours_28d": 1.9,
+    "avg_retention_pct": 43.1,
+    "watch_hours_28d": 2.7,
     "subs_gained_28d": 1,
-    "views_28d": 337
+    "views_28d": 452
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Inside a Silent [Ubicación Histórica] #SleepStories #Shorts",
-      "Wayfinding by Starlight in Ancient [Civilización] #SleepStories #Shorts",
-      "Resting Within the Walls of [Monumento Antiguo] #SleepStories #Shorts"
+      "Inside a Silent [Lugar Histórico] #SleepStories #Shorts",
+      "Wayfinding by Starlight in [Civilización Antiguo] #SleepStories #Shorts",
+      "Deep Space & Stoic Silence in [Lugar/Filosofía] #SleepStories #Shorts"
     ],
     "thumbnail_guidelines": [
-      "Usar imágenes oscuras, nocturnas y atmosféricas con baja saturación",
-      "Incluir un punto focal iluminado tenuemente (como una hoguera o estrellas)",
-      "Evitar textos grandes y saturados; mantener la estética minimalista y relajante"
+      "Usar paleta de colores oscuros, nocturnos y minimalistas",
+      "Incluir un elemento focal iluminado por luz tenue (velas, estrellas)",
+      "Evitar textos grandes y saturados; priorizar el misterio visual"
     ],
     "recommended_hashtags": [
       "#SleepStories",
@@ -89,16 +89,16 @@
       "#NocturneAtlas"
     ],
     "topics_to_double_down": [
-      "Viviendas y refugios de la antigüedad (vikingos, incas)",
-      "Navegación estelar y exploración de pueblos antiguos",
-      "Filosofía estoica y espacios silenciosos nocturnos"
+      "Viviendas y refugios históricos silenciosos (ej. Vikingos, Incas)",
+      "Navegación estelar y exploración nocturna en civilizaciones antiguas",
+      "Filosofía estoica y relajación profunda para dormir"
     ],
     "angles_to_avoid": [
-      "Narrativas de ritmo rápido o con sobrecarga de datos históricos",
-      "Batallas y conflictos bélicos altos que impidan conciliar el sueño"
+      "Contenido histórico con demasiado ritmo o batallas ruidosas",
+      "Narrativas diurnas o enfoques educativos sin atmósfera nocturna"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$320 – $560 USD/mes",
-    "daily_action_summary": "Publica 1 Short nocturno diario sobre refugios antiguos y revisa las fuentes de tráfico."
+    "daily_action_summary": "Publica 1 Short diario sobre refugios históricos silenciosos con locución calmada y visuales nocturnos."
   }
 }
