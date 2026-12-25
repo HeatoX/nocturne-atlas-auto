@@ -6,7 +6,7 @@
     <description>Calm, slow-paced nocturnal documentaries about ancient history, forgotten civilizations, and deep space engineered to help you fall asleep peacefully.</description>
     <language>en-us</language>
     <copyright>© 2026 Nocturne Atlas</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 00:45:58 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 25 Dec 2026 00:37:24 +0000</lastBuildDate>
     <atom:link href="https://heatox.github.io/nocturne-atlas-auto/podcast.xml" rel="self" type="application/rss+xml"/>
     <itunes:author>Nocturne Atlas</itunes:author>
     <itunes:summary>Calm, slow-paced nocturnal documentaries about ancient history, forgotten civilizations, and deep space engineered to help you fall asleep peacefully.</itunes:summary>
@@ -23,6 +23,37 @@
       <itunes:email>pablogonzalez1515@gmail.com</itunes:email>
     </itunes:owner>
     <itunes:category text="History"/>
+    <item>
+      <title>Wayfinding by Starlight Along the Ancient Nile | Sleep Story</title>
+      <description>🌙 Step aboard a wooden felucca as it glides silently down the moonlit Nile, brushing past whispering papyrus reeds and sleeping sandstone temples. Let the gentle lap of cool water carry your mind into effortless, restorative rest.
+
+Dim the lights, lower the volume, and drift peacefully into deep sleep with Nocturne Atlas.
+
+🎧 Best experienced with headphones or soft speaker volume.
+✨ Subscribe to @NocturneAtlas for calm sleep documentaries every week.
+
+#SleepStories #HistoryForSleep #NocturneAtlas #DeepSleep #BedtimeStories #SleepStories #HistoryForSleep #DeepSleep #AncientHistory
+
+Watch the full video on YouTube: https://youtu.be/Lag1i0c9Ktk</description>
+      <itunes:summary>🌙 Step aboard a wooden felucca as it glides silently down the moonlit Nile, brushing past whispering papyrus reeds and sleeping sandstone temples. Let the gentle lap of cool water carry your mind into effortless, restorative rest.
+
+Dim the lights, lower the volume, and drift peacefully into deep sleep with Nocturne Atlas.
+
+🎧 Best experienced with headphones or soft speaker volume.
+✨ Subscribe to @NocturneAtlas for calm sleep documentaries every week.
+
+#SleepStories #HistoryForSleep #NocturneAtlas #DeepSleep #BedtimeStories #SleepStories #HistoryForSleep #DeepSleep #AncientHistory
+
+Watch the full video on YouTube: https://youtu.be/Lag1i0c9Ktk</itunes:summary>
+      <pubDate>Fri, 25 Dec 2026 00:37:24 +0000</pubDate>
+      <guid isPermaLink="false">nocturne-atlas-20261225_0037-Wayfinding_by_Starlight_</guid>
+      <enclosure url="https://github.com/HeatoX/nocturne-atlas-auto/releases/download/podcast-audio/ep_20261225_0037_Wayfinding_by_Starlight_Along_the_Ancient_Nile_Sleep_Sto.mp3" length="13070306" type="audio/mpeg"/>
+      <itunes:duration>00:13:37</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+      <itunes:episodeType>full</itunes:episodeType>
+      <itunes:image href="https://heatox.github.io/nocturne-atlas-auto/cover.jpg"/>
+      <link>https://youtu.be/Lag1i0c9Ktk</link>
+    </item>
     <item>
       <title>Welcome to Nocturne Atlas — Official Trailer</title>
       <description>Official welcome trailer for Nocturne Atlas. Calm history and deep space sleep stories every week.
