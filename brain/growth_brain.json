@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-24T01:04:38",
+  "updated_at": "2026-12-25T01:05:38",
   "channel": "NOCTURNE ATLAS",
   "subscribers": 1,
   "delta_subs": 0,
-  "total_views": 485,
-  "delta_views": 29,
-  "video_count": 8,
+  "total_views": 509,
+  "delta_views": 24,
+  "video_count": 10,
   "top_videos": [
     {
       "id": "4ge7BuJx6WY",
@@ -24,9 +24,9 @@
     {
       "id": "RyslHwlrx68",
       "title": "Wayfinding by Starlight in Ancient Polynesia #SleepStories #Shorts",
-      "views": 58,
+      "views": 59,
       "likes": 2,
-      "score": 82
+      "score": 83
     }
   ],
   "analytics_v2": {
@@ -34,25 +34,25 @@
     "countries": [
       {
         "country": "US",
-        "views": 398,
-        "ret_pct": 46.2
+        "views": 421,
+        "ret_pct": 46.6
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 393,
-        "ret_pct": 44.4
+        "views": 407,
+        "ret_pct": 45.1
       },
       {
         "source": "YT_SEARCH",
-        "views": 35,
-        "ret_pct": 49.6
+        "views": 49,
+        "ret_pct": 49.1
       },
       {
         "source": "YT_OTHER_PAGE",
         "views": 18,
-        "ret_pct": 69.8
+        "ret_pct": 71.9
       },
       {
         "source": "NO_LINK_OTHER",
@@ -60,26 +60,26 @@
         "ret_pct": 19.5
       },
       {
-        "source": "SUBSCRIBER",
-        "views": 1,
-        "ret_pct": 2.0
+        "source": "RELATED_VIDEO",
+        "views": 2,
+        "ret_pct": 65.3
       }
     ],
     "avg_retention_pct": 43.1,
-    "watch_hours_28d": 2.7,
+    "watch_hours_28d": 2.9,
     "subs_gained_28d": 1,
-    "views_28d": 452
+    "views_28d": 481
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Inside a Silent [Lugar Histórico] #SleepStories #Shorts",
-      "Wayfinding by Starlight in [Civilización Antiguo] #SleepStories #Shorts",
-      "Deep Space & Stoic Silence in [Lugar/Filosofía] #SleepStories #Shorts"
+      "Inside a Silent [Ancient Shelter/Civilization] (Deep Sleep)",
+      "Falling Asleep in [Historical Location]: Ambient Sleep Story",
+      "The Quietest Night in [Ancient Era/Cosmic Setting] #SleepStories"
     ],
     "thumbnail_guidelines": [
-      "Usar paleta de colores oscuros, nocturnos y minimalistas",
-      "Incluir un elemento focal iluminado por luz tenue (velas, estrellas)",
-      "Evitar textos grandes y saturados; priorizar el misterio visual"
+      "Iluminación nocturna suave con paleta oscura y toques cálidos (evitar azules saturados o blancos intensos que deslumbren).",
+      "Composición solitaria y atmosférica: un refugio, templo o paisaje sin figuras humanas en primer plano ni poses dramáticas.",
+      "Texto mínimo o nulo: máximo 2-3 palabras en tipografía serena y legible en modo oscuro para preservar el tono nocturno."
     ],
     "recommended_hashtags": [
       "#SleepStories",
@@ -89,16 +89,16 @@
       "#NocturneAtlas"
     ],
     "topics_to_double_down": [
-      "Viviendas y refugios históricos silenciosos (ej. Vikingos, Incas)",
-      "Navegación estelar y exploración nocturna en civilizaciones antiguas",
-      "Filosofía estoica y relajación profunda para dormir"
+      "Refugios y arquitectura solitaria nórdica/medieval con clima nocturno (estilo Viking Longhouse).",
+      "Santuarios arqueológicos místicos bajo la noche (Machu Picchu, templos egipcios, ruinas romanas).",
+      "Astronomía ancestral y navegación estelar serena en civilizaciones antiguas."
     ],
     "angles_to_avoid": [
-      "Contenido histórico con demasiado ritmo o batallas ruidosas",
-      "Narrativas diurnas o enfoques educativos sin atmósfera nocturna"
+      "Filosofía abstracta o discursos hablados sin ancla visual de refugio acogedor.",
+      "Edición acelerada o cambios abruptos de audio que rompen la inducción al sueño y ahuyentan a la audiencia nocturna."
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$320 – $560 USD/mes",
-    "daily_action_summary": "Publica 1 Short diario sobre refugios históricos silenciosos con locución calmada y visuales nocturnos."
+    "daily_action_summary": "Replicar la fórmula 'Inside a Silent...' en Shorts y reutilizar el metraje para publicar el primer video largo de 1 hora."
   }
 }
