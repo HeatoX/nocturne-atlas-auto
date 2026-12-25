@@ -15,6 +15,7 @@ from typing import Any, Dict, List, Optional
 import requests
 
 from sleep_engine import (
+    build_nocturne_short_ass,
     build_synced_sleep_srt,
     fetch_nocturne_cinema_clips,
     generate_sleep_documentary_script,
@@ -90,6 +91,19 @@ def _pick_fresh_topic(state: Dict[str, Any], forced_title: str = "") -> Dict[str
         except Exception:
             pass
         return random.choice(fresh)
+    # Infinite original Sleep Documentary topic generator via Gemini once catalog finishes
+    try:
+        from sleep_engine import _call_gemini_json
+        avoid = list(used)[-20:]
+        gen = _call_gemini_json(
+            f"Generate 1 brand-new, high-CTR English Sleep History / Deep Space / Lost Civilizations documentary topic NOT in {avoid}. "
+            f'Return JSON: {{"pillar": "ancient_history", "title": "soothing nocturnal title", "hook": "1 calm sentence premise"}}',
+            temperature=0.82,
+        )
+        if gen.get("title"):
+            return gen
+    except Exception:
+        pass
     return random.choice(SLEEP_TOPICS)
 
 
@@ -202,27 +216,37 @@ def main() -> None:
             pass
 
     if args.mode == "long":
-        logger.info("🌙 Producing Long Sleep Documentary: %s", topic["title"])
+        logger.info("🌙 Producing 1080p Long Sleep Documentary (with Dark Screen Tail): %s", topic["title"])
         pkg = generate_sleep_documentary_script(topic)
         chapters = pkg["chapters"]
         full_narration = "\n\n".join(c["narration"] for c in chapters)
         voice_mp3 = synthesize_sleep_voice(full_narration, out_dir / "voice.mp3", is_short=False)
-        audio_m4a, total_dur, voice_dur = mix_sleep_audio_master(voice_mp3, out_dir / "master.m4a", tail_ambient_sec=90)
+        audio_m4a, total_dur, voice_dur = mix_sleep_audio_master(voice_mp3, out_dir / "master.m4a", tail_ambient_sec=1200, is_short=False)
         srt_file = build_synced_sleep_srt(full_narration, voice_dur, out_dir / "sleep_subs.srt", words_per_line=9)
 
-        clips = fetch_nocturne_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "deep_space"), out_dir / "clips", 1280, 720, count=10)
-        video_mp4, thumb_bg = render_sleep_cinema_video(clips, audio_m4a, total_dur, out_dir / "nocturne_sleep_doc.mp4", srt_file, 1280, 720)
+        clips = fetch_nocturne_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "deep_space"), out_dir / "clips", 1920, 1080, count=10)
+        video_mp4, thumb_bg = render_sleep_cinema_video(clips, audio_m4a, total_dur, out_dir / "nocturne_sleep_doc.mp4", srt_file, 1920, 1080, voice_dur=voice_dur)
         thumb_jpg = generate_sleep_thumbnail(thumb_bg, pkg.get("thumbnail_headline") or topic["title"], out_dir / "thumb.jpg", int(round(total_dur / 60)))
 
-        yt_title = pkg.get("youtube_title") or f"{topic['title']} | History to Fall Asleep To"
+        ch_lines = []
+        ch_step = max(90, int(voice_dur // max(1, len(chapters))))
+        for ci, ch in enumerate(chapters):
+            mm, ss = divmod(ci * ch_step, 60)
+            ch_lines.append(f"{mm:02d}:{ss:02d} {ch.get('chapter_title', f'Chapter {ci+1}')}")
+        rm, rs = divmod(int(voice_dur + 8), 60)
+        ch_lines.append(f"{rm:02d}:{rs:02d} Deep Sleep Rain & Dark Screen (4Hz Theta)")
+        chapters_txt = "\n".join(ch_lines)
+
+        yt_title = pkg.get("youtube_title") or f"{topic['title']} | History to Fall Asleep To (Dark Screen)"
         yt_desc = (
             f"🌙 {pkg.get('description_intro', topic['hook'])}\n\n"
-            f"Dim the lights, lower the volume, and drift peacefully into deep sleep with Nocturne Atlas.\n\n"
-            f"🎧 Best experienced with headphones or soft speaker volume.\n"
-            f"✨ Subscribe to @NocturneAtlas for calm sleep documentaries every week.\n\n"
-            f"#SleepStories #HistoryForSleep #NocturneAtlas #DeepSleep #BedtimeStories{ai_ht}"
+            f"Dim the lights, lower the volume, and drift into deep sleep with 4Hz Theta nocturnal soundscapes and a soothing dark-screen ending.\n\n"
+            f"🎧 Listen on Spotify: https://open.spotify.com/show/3iWONu98B2DGRLFhQq2fYj\n\n"
+            f"⏱️ CHAPTERS:\n{chapters_txt}\n\n"
+            f"✨ Subscribe to @NocturneAtlasWorld for calm 1080p sleep documentaries every week.\n\n"
+            f"#SleepStories #HistoryForSleep #BoringHistoryForSleep #DarkScreenSleep #NocturneAtlas{ai_ht}"
         )
-        tags = list(dict.fromkeys((pkg.get("tags") or []) + ["sleep stories", "boring history for sleep", "nocturne atlas", "fall asleep fast", "calm documentary"]))
+        tags = list(dict.fromkeys((pkg.get("tags") or []) + ["sleep stories", "boring history for sleep", "dark screen sleep", "nocturne atlas", "fall asleep fast", "calm documentary", "4hz theta sleep"]))
         yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, thumb_jpg, privacy=args.privacy) if args.upload_youtube else ""
         if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
             raise RuntimeError("Failed uploading Long Sleep Documentary to YouTube.")
@@ -253,22 +277,24 @@ def main() -> None:
             logger.warning("Podcast hook skipped: %s", _pe)
         _notify_telegram(yt_title, yt_url, "long", total_dur / 60.0, podcast_url=podcast_url)
     else:
-        logger.info("✨ Producing Nocturnal Short: %s", topic["title"])
+        logger.info("✨ Producing 1080p Hypnotic Nocturnal Short: %s", topic["title"])
         pkg = generate_sleep_short_script(topic)
         narration = pkg["narration"]
+        hook_banner = pkg.get("hook_banner") or "ANCIENT NIGHT SOUNDS"
         voice_mp3 = synthesize_sleep_voice(narration, out_dir / "voice_short.mp3", is_short=True)
-        audio_m4a, total_dur, voice_dur = mix_sleep_audio_master(voice_mp3, out_dir / "master_short.m4a", tail_ambient_sec=3)
-        srt_file = build_synced_sleep_srt(narration, voice_dur, out_dir / "subs.srt", words_per_line=7)
+        audio_m4a, total_dur, voice_dur = mix_sleep_audio_master(voice_mp3, out_dir / "master_short.m4a", tail_ambient_sec=2, is_short=True)
+        ass_file = build_nocturne_short_ass(narration, voice_dur, out_dir / "subs.ass", hook_banner=hook_banner)
 
-        clips = fetch_nocturne_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "deep_space"), out_dir / "clips_s", 720, 1280, count=5)
-        video_mp4, _ = render_sleep_cinema_video(clips, audio_m4a, total_dur, out_dir / "nocturne_short.mp4", srt_file, 720, 1280)
+        clips = fetch_nocturne_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "deep_space"), out_dir / "clips_s", 1080, 1920, count=8)
+        video_mp4, _ = render_sleep_cinema_video(clips, audio_m4a, total_dur, out_dir / "nocturne_short.mp4", ass_file, 1080, 1920)
 
         yt_title = pkg.get("youtube_title") or f"{topic['title'][:58]} #SleepStories #Shorts"
         if "#shorts" not in yt_title.lower():
             yt_title = f"{yt_title[:86]} #Shorts"
         yt_desc = (
             f"✨ {pkg.get('description_intro', topic['hook'])}\n\n"
-            f"🌙 Watch our full 30-minute sleep documentaries on @NocturneAtlas.\n\n"
+            f"🌙 Watch our full 45-minute Dark-Screen sleep documentaries on @NocturneAtlasWorld.\n"
+            f"🎧 Listen on Spotify: https://open.spotify.com/show/3iWONu98B2DGRLFhQq2fYj\n\n"
             f"#SleepStories #HistoryForSleep #NocturneAtlas #Shorts{ai_ht}"
         )
         tags = list(dict.fromkeys((pkg.get("tags") or []) + ["sleep stories", "history for sleep", "nocturne atlas", "shorts"]))

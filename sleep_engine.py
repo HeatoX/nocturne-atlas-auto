@@ -131,24 +131,32 @@ Return ONLY valid JSON:
 
 def generate_sleep_short_script(topic: Dict[str, str]) -> Dict[str, Any]:
     gb = _load_growth_directives()
-    prompt = f"""You are the writer for 'Nocturne Atlas', an English YouTube channel of Ancient History, Deep Space, and Philosophy for Sleep.
-Create a deeply calming 55-second vertical YouTube Short (9:16) inspired by:
+    prompt = f"""You are the lead writer for 'Nocturne Atlas', an English YouTube channel of Ancient History, Deep Space & Forgotten Worlds for Sleep.
+Create a deeply hypnotic, high-retention 48-second vertical YouTube Short (9:16) inspired by:
 TOPIC: "{topic['title']}"
+PREMISE: "{topic['hook']}"
 {gb}
-RULES:
-1. TONE: Soothing, hypnotic, gentle wonder. NO shouting, NO exclamation marks.
-2. LENGTH: Exact spoken narration of 115 to 135 words in English.
-3. VISUAL QUERIES: 4 short 2-3 word English stock-video queries for vertical nocturnal footage.
+VIRAL NOCTURNAL SHORT RULES:
+1. 1.5-SECOND SENSORY IMMERSION HOOK: The VERY FIRST sentence (8 to 13 words MAX) MUST immediately transport the viewer into a quiet nocturnal sensory scene — e.g.:
+   - "What did a Roman street actually sound like at two in the morning?"
+   - "Imagine standing alone on a lighthouse deck in eighteen ninety-two."
+   - "Close your eyes and picture the quietest library of the ancient world."
+   NO shouting, NO exclamation marks, NO "Did you know".
+2. TONE: Whisper-soft, atmospheric, velvety wonder, deeply calming.
+3. LENGTH: Exact spoken narration of 110 to 130 words in English (46-54 seconds spoken).
+4. HOOK BANNER: 3 to 5 UPPERCASE atmospheric words for the 2.6-second top banner (e.g. "ROME AT 2 AM", "ANCIENT NIGHT SOUNDS", "DRIFT BACK IN TIME").
+5. VISUAL QUERIES: 6 short 2-3 word English stock-video queries for vertical nocturnal footage (stars, candlelit ruins, moon, mist, ancient stone, nebula).
 
 Return ONLY valid JSON:
 {{
-  "youtube_title": "Calm English Short title (max 62 chars) #SleepStories #Shorts",
+  "youtube_title": "Hypnotic English Short title (max 58 chars) #SleepStories #Shorts",
+  "hook_banner": "3 TO 5 UPPERCASE WORDS",
   "description_intro": "1-2 peaceful sentences.",
   "tags": ["10 English sleep/history/space SEO tags"],
-  "narration": "115-135 words of tranquil continuous prose...",
-  "video_queries": ["query 1", "query 2", "query 3", "query 4"]
+  "narration": "110-130 words of tranquil continuous prose...",
+  "video_queries": ["query 1", "query 2", "query 3", "query 4", "query 5", "query 6"]
 }}"""
-    data = _call_gemini_json(prompt, temperature=0.7)
+    data = _call_gemini_json(prompt, temperature=0.72)
     if not data.get("narration"):
         raise RuntimeError("Gemini returned empty Short narration.")
     return data
@@ -226,20 +234,29 @@ def _probe_duration(media_path: Path) -> float:
     return float(out or 0.0)
 
 
-def mix_sleep_audio_master(voice_mp3: Path, out_m4a: Path, tail_ambient_sec: int = 90) -> Tuple[Path, float, float]:
-    """Mixes voice with brown-noise sleep rain + 174Hz drone. Returns (path, total_dur, voice_dur)."""
+def mix_sleep_audio_master(voice_mp3: Path, out_m4a: Path, tail_ambient_sec: int = 1200, is_short: bool = False) -> Tuple[Path, float, float]:
+    """Mixes velvety voice with stereo breathing night rain + 4Hz Binaural Theta sleep drone (174Hz L / 178Hz R).
+    For Shorts: instant 100ms vocal entry (zero dead silence) + -14 LUFS.
+    For Longs: gentle 1200ms entry + 20-min deep sleep rain tail + -16 LUFS sleep mastering."""
     v_dur = _probe_duration(voice_mp3)
-    total_dur = v_dur + tail_ambient_sec
-    fade_start = max(1.0, total_dur - 12.0)
+    total_dur = v_dur + (1.4 if is_short else tail_ambient_sec)
+    delay_ms = 100 if is_short else 1200
+    fade_in = 0.6 if is_short else 4.0
+    fade_out = 1.4 if is_short else 14.0
+    fade_start = max(1.0, total_dur - fade_out)
+    target_lufs = -14 if is_short else -16
 
+    # True stereo 4Hz Theta binaural beat (174Hz Left + 178Hz Right) + gently breathing stereo night rain
     filter_complex = (
-        f"[0:a]aresample=44100,adelay=1500|1500,volume=1.0,"
-        f"equalizer=f=180:t=q:w=1.2:g=2.5,equalizer=f=4500:t=q:w=1.5:g=-2.5[v];"
-        f"anoisesrc=d={total_dur:.2f}:c=brown:r=44100:a=0.045,lowpass=f=420,highpass=f=45,"
-        f"afade=t=in:st=0:d=4,afade=t=out:st={fade_start:.2f}:d=12[rain];"
-        f"sine=frequency=174:sample_rate=44100:duration={total_dur:.2f},volume=0.012,"
-        f"lowpass=f=300,afade=t=in:st=0:d=5,afade=t=out:st={fade_start:.2f}:d=12[drone];"
-        f"[v][rain][drone]amix=inputs=3:duration=longest:dropout_transition=3,alimiter=limit=0.92[aout]"
+        f"[0:a]aresample=44100,adelay={delay_ms}|{delay_ms},volume=1.0,"
+        f"equalizer=f=170:t=q:w=1.2:g=3.0,equalizer=f=4800:t=q:w=1.5:g=-2.8,aecho=0.8:0.88:35:0.12[v];"
+        f"anoisesrc=d={total_dur:.2f}:c=brown:r=44100:a=0.052,lowpass=f=460,highpass=f=45,"
+        f"tremolo=f=0.11:d=0.22,afade=t=in:st=0:d={fade_in},afade=t=out:st={fade_start:.2f}:d={fade_out}[rain];"
+        f"sine=frequency=174:sample_rate=44100:duration={total_dur:.2f},volume=0.011,lowpass=f=260[tl];"
+        f"sine=frequency=178:sample_rate=44100:duration={total_dur:.2f},volume=0.011,lowpass=f=260[tr];"
+        f"[tl][tr]amerge=inputs=2,afade=t=in:st=0:d={fade_in},afade=t=out:st={fade_start:.2f}:d={fade_out}[theta];"
+        f"[v][rain][theta]amix=inputs=3:duration=longest:dropout_transition=3,"
+        f"loudnorm=I={target_lufs}:TP=-1.5:LRA=9[aout]"
     )
     subprocess.run(
         [
@@ -253,6 +270,85 @@ def mix_sleep_audio_master(voice_mp3: Path, out_m4a: Path, tail_ambient_sec: int
         check=True,
     )
     return out_m4a, total_dur, v_dur
+
+
+def build_nocturne_short_ass(text: str, voice_dur: float, out_ass: Path, hook_banner: str = "") -> Path:
+    """Pro 1080x1920 centered Moonlight-Gold & Warm-White ASS captions for Nocturne Atlas Shorts."""
+    words = _sanitize_for_sleep_tts(text).split()
+    if not words:
+        return out_ass
+
+    groups: List[List[str]] = []
+    i = 0
+    while i < len(words):
+        chunk = words[i : i + 3]
+        if len(chunk) == 3 and sum(len(w) for w in chunk) > 20:
+            chunk = words[i : i + 2]
+        groups.append(chunk)
+        i += len(chunk)
+
+    def _w_weight(w: str) -> float:
+        return max(2.5, len(w) + (5.5 if w.endswith((".", "!", "?")) else 0.0) + (2.5 if w.endswith((",", ";", "—")) else 0.0))
+
+    total_w = float(sum(_w_weight(w) for g in groups for w in g)) or 1.0
+    usable = max(3.0, voice_dur - 0.15)
+
+    def _ass_ts(sec: float) -> str:
+        sec = max(0.0, sec)
+        cs = int(round((sec - int(sec)) * 100))
+        if cs >= 100:
+            sec += 1
+            cs = 0
+        s = int(sec)
+        h, s = divmod(s, 3600)
+        m, s = divmod(s, 60)
+        return f"{h}:{m:02d}:{s:02d}.{cs:02d}"
+
+    def _esc(s: str) -> str:
+        return s.replace("\\", "").replace("{", "(").replace("}", ")")
+
+    header = (
+        "[Script Info]\n"
+        "ScriptType: v4.00+\n"
+        "PlayResX: 1080\n"
+        "PlayResY: 1920\n"
+        "ScaledBorderAndShadow: yes\n\n"
+        "[V4+ Styles]\n"
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+        "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        "Style: MoonCap,DejaVu Serif,64,&H00F2F6FA,&H00F2F6FA,&H00080D1A,&H90000000,-1,0,0,0,100,100,1.2,0,1,4.5,3,5,70,70,0,1\n"
+        "Style: MoonHook,DejaVu Serif,52,&H007AC8E8,&H007AC8E8,&H00060A16,&HC0060A16,-1,0,0,0,100,100,2.2,0,3,12,0,8,60,60,340,1\n"
+        "Style: BrandTag,DejaVu Sans,28,&H00C8D6E8,&H00C8D6E8,&H00060A16,&H80000000,-1,0,0,0,100,100,4.0,0,1,2.2,1,8,60,60,280,1\n\n"
+        "[Events]\n"
+        "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+    )
+
+    events: List[str] = [f"Dialogue: 1,0:00:00.00,{_ass_ts(voice_dur + 1.2)},BrandTag,,0,0,0,,NOCTURNE ATLAS"]
+    clean_banner = _esc((hook_banner or "").upper().strip()[:32])
+    if clean_banner:
+        events.append(
+            f"Dialogue: 2,0:00:00.00,0:00:02.60,MoonHook,,0,0,0,,"
+            f"{{\\fad(150,350)}}{clean_banner}"
+        )
+
+    cur = 0.10
+    for g in groups:
+        g_durs = [usable * (_w_weight(w) / total_w) for w in g]
+        for active_idx, w_dur in enumerate(g_durs):
+            st = cur
+            en = cur + max(0.16, w_dur)
+            rendered = []
+            for j, w in enumerate(g):
+                uw = _esc(w)
+                if j == active_idx:
+                    rendered.append(f"{{\\c&H007AC8E8&\\fscx106\\fscy106}}{uw}{{\\c&H00F2F6FA&\\fscx100\\fscy100}}")
+                else:
+                    rendered.append(uw)
+            events.append(f"Dialogue: 3,{_ass_ts(st)},{_ass_ts(en)},MoonCap,,0,0,0,,{' '.join(rendered)}")
+            cur = en
+
+    out_ass.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
+    return out_ass
 
 
 def build_synced_sleep_srt(text: str, voice_dur: float, out_srt: Path, words_per_line: int = 8) -> Path:
@@ -359,26 +455,31 @@ def render_sleep_cinema_video(
     total_dur: float,
     out_mp4: Path,
     srt_path: Path,
-    width: int = 1280,
-    height: int = 720,
+    width: int = 1920,
+    height: int = 1080,
+    voice_dur: float = 0.0,
 ) -> Tuple[Path, Path]:
-    """Renders multi-scene nocturnal cinema video (slow dreamy pacing + dark indigo sleep grade + soft gold serif subtitles)."""
+    """Renders 1080p nocturnal cinema video:
+    - Shorts (1080x1920 @ 30fps): hypnotic 4.0s cuts + centered Moonlight-Gold ASS captions.
+    - Longs (1920x1080 @ 24fps): narrated documentary + fast stream-copied Dark Screen sleep tail (~45-50 min total!)."""
     if not clips:
         raise RuntimeError("No real HD cinema clips available for Nocturne Atlas.")
 
     work = out_mp4.parent / "_cinema"
     work.mkdir(parents=True, exist_ok=True)
-    fps = 24
-    clip_dur = 14.0  # 14s serene slow-motion per real cinema scene (10 scenes = 140s rich nocturnal reel!)
+    is_short = height > width
+    fps = 30 if is_short else 24
+    clip_dur = 4.0 if is_short else 14.0
+    fd = 0.35 if is_short else 1.2
+    pts_vf = "" if is_short else "setpts=1.25*PTS,"
 
     norm_clips: List[Path] = []
     for idx, src in enumerate(clips):
         dst = work / f"seg_{idx:02d}.mp4"
         vf = (
-            f"setpts=1.25*PTS,"
-            f"scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},"
-            f"fps={fps},eq=brightness=-0.12:contrast=1.08:saturation=0.82,"
-            f"fade=t=in:st=0:d=1.2,fade=t=out:st={clip_dur - 1.2:.2f}:d=1.2,format=yuv420p"
+            f"{pts_vf}scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},"
+            f"fps={fps},eq=brightness=-0.10:contrast=1.10:saturation=0.84,vignette=PI/4.5,"
+            f"fade=t=in:st=0:d={fd:.2f},fade=t=out:st={clip_dur - fd:.2f}:d={fd:.2f},format=yuv420p"
         )
         subprocess.run(
             [
@@ -386,17 +487,16 @@ def render_sleep_cinema_video(
                 "-stream_loop", "-1", "-i", str(src),
                 "-t", f"{clip_dur:.2f}",
                 "-vf", vf,
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-an",
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-an",
                 str(dst),
             ],
             check=True,
         )
         norm_clips.append(dst)
 
-    # Extract sharpest clean frame from first real HD clip for the high-CTR thumbnail!
     thumb_bg = work / "thumb_bg.jpg"
     subprocess.run(
-        ["ffmpeg", "-y", "-loglevel", "error", "-ss", "3.0", "-i", str(norm_clips[0]), "-vframes", "1", "-q:v", "2", str(thumb_bg)],
+        ["ffmpeg", "-y", "-loglevel", "error", "-ss", "1.5", "-i", str(norm_clips[0]), "-vframes", "1", "-q:v", "2", str(thumb_bg)],
         check=True,
     )
 
@@ -408,27 +508,85 @@ def render_sleep_cinema_video(
         check=True,
     )
 
-    # Burn soft low-glare champagne-gold serif subtitles onto the full nocturnal video (ultrafast preset = ~2-3 min for 25 min!)
-    srt_esc = srt_path.resolve().as_posix().replace(":", r"\:")
-    fsize = 17 if width >= height else 15
-    margin_v = 42 if width >= height else 68
-    style = (
-        f"FontName=DejaVu Serif,FontSize={fsize},PrimaryColour=&H00A8D0E8,"
-        f"OutlineColour=&H40060A14,BorderStyle=1,Outline=1.4,Shadow=1,Alignment=2,MarginV={margin_v}"
-    )
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-loglevel", "error",
-            "-stream_loop", "-1", "-i", str(reel_mp4),
-            "-i", str(audio_m4a),
-            "-map", "0:v:0", "-map", "1:a:0",
-            "-vf", f"subtitles='{srt_esc}':force_style='{style}'",
-            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23",
-            "-c:a", "copy", "-shortest", "-t", f"{total_dur:.2f}", "-movflags", "+faststart",
-            str(out_mp4),
-        ],
-        check=True,
-    )
+    sub_esc = srt_path.resolve().as_posix().replace(":", r"\:")
+    if srt_path.suffix.lower() == ".ass":
+        vf_sub = f"ass='{sub_esc}'"
+    else:
+        fsize = 18 if width >= height else 16
+        margin_v = 48 if width >= height else 68
+        style = (
+            f"FontName=DejaVu Serif,FontSize={fsize},PrimaryColour=&H00A8D0E8,"
+            f"OutlineColour=&H40060A14,BorderStyle=1,Outline=1.5,Shadow=1,Alignment=2,MarginV={margin_v}"
+        )
+        vf_sub = f"subtitles='{sub_esc}':force_style='{style}'"
+
+    # For Long Sleep Documentaries with >120s rain tail: encode narrated portion with subtitles + fade to dark screen,
+    # then append stream-copied ultra-dark ambient sleep tail (zero extra CPU time -> 45-50 min in 1080p!)
+    narr_cut = (voice_dur + 8.0) if (not is_short and voice_dur > 60.0 and total_dur > voice_dur + 120.0) else 0.0
+    if narr_cut > 0.0:
+        part1_mp4 = work / "part1_narrated.mp4"
+        dark_unit_mp4 = work / "dark_unit.mp4"
+        part2_mp4 = work / "part2_dark_tail.mp4"
+        tail_dur = max(30.0, total_dur - narr_cut)
+
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-stream_loop", "-1", "-i", str(reel_mp4),
+                "-t", f"{narr_cut:.2f}",
+                "-vf", f"{vf_sub},fade=t=out:st={max(1.0, narr_cut - 6.0):.2f}:d=6.0",
+                "-c:v", "libx264", "-preset", "ultrafast", "-crf", "23", "-pix_fmt", "yuv420p", "-an",
+                str(part1_mp4),
+            ],
+            check=True,
+        )
+        # Ultra-dark soothing midnight sleep screen (10s unit stream-copied to fill remaining 20 min)
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-f", "lavfi", "-i", f"color=c=#03050B:s={width}x{height}:r={fps}:d=10",
+                "-c:v", "libx264", "-preset", "ultrafast", "-crf", "28", "-pix_fmt", "yuv420p", "-an",
+                str(dark_unit_mp4),
+            ],
+            check=True,
+        )
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-stream_loop", "-1", "-i", str(dark_unit_mp4),
+                "-t", f"{tail_dur:.2f}", "-c:v", "copy", "-an", str(part2_mp4),
+            ],
+            check=True,
+        )
+        full_v_txt = work / "full_v.txt"
+        full_v_txt.write_text(f"file '{part1_mp4.resolve().as_posix()}'\nfile '{part2_mp4.resolve().as_posix()}'\n", encoding="utf-8")
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-f", "concat", "-safe", "0", "-i", str(full_v_txt),
+                "-i", str(audio_m4a),
+                "-map", "0:v:0", "-map", "1:a:0",
+                "-c:v", "copy", "-c:a", "copy", "-shortest", "-t", f"{total_dur:.2f}", "-movflags", "+faststart",
+                str(out_mp4),
+            ],
+            check=True,
+        )
+        for p in (part1_mp4, dark_unit_mp4, part2_mp4):
+            p.unlink(missing_ok=True)
+    else:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-loglevel", "error",
+                "-stream_loop", "-1", "-i", str(reel_mp4),
+                "-i", str(audio_m4a),
+                "-map", "0:v:0", "-map", "1:a:0",
+                "-vf", vf_sub,
+                "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                "-c:a", "copy", "-shortest", "-t", f"{total_dur:.2f}", "-movflags", "+faststart",
+                str(out_mp4),
+            ],
+            check=True,
+        )
     for p in norm_clips + [reel_mp4]:
         p.unlink(missing_ok=True)
     return out_mp4, thumb_bg
