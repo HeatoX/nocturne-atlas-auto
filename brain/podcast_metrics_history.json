@@ -58,6 +58,28 @@
           "downloads": 4
         }
       ]
+    },
+    {
+      "date": "2026-12-25",
+      "total_episodes": 5,
+      "total_downloads": 26,
+      "shows": [
+        {
+          "name": "Nocturne Atlas",
+          "episodes": 2,
+          "downloads": 10
+        },
+        {
+          "name": "Obsidian Mind",
+          "episodes": 2,
+          "downloads": 9
+        },
+        {
+          "name": "Vitalis Lab",
+          "episodes": 1,
+          "downloads": 7
+        }
+      ]
     }
   ]
 }
