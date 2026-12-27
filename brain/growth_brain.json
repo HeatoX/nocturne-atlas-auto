@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-25T01:05:38",
+  "updated_at": "2026-12-27T01:10:58",
   "channel": "NOCTURNE ATLAS",
   "subscribers": 1,
   "delta_subs": 0,
-  "total_views": 509,
-  "delta_views": 24,
-  "video_count": 10,
+  "total_views": 545,
+  "delta_views": 36,
+  "video_count": 13,
   "top_videos": [
     {
       "id": "4ge7BuJx6WY",
       "title": "Inside a Silent Viking Longhouse #SleepStories #Shorts",
-      "views": 245,
+      "views": 246,
       "likes": 7,
-      "score": 329
+      "score": 330
     },
     {
       "id": "OubNNIPrTco",
@@ -22,11 +22,11 @@
       "score": 157
     },
     {
-      "id": "RyslHwlrx68",
-      "title": "Wayfinding by Starlight in Ancient Polynesia #SleepStories #Shorts",
-      "views": 59,
-      "likes": 2,
-      "score": 83
+      "id": "ycXZfbGImYY",
+      "title": "The Quietest Night in Ancient Athens #SleepStories #Shorts",
+      "views": 67,
+      "likes": 3,
+      "score": 103
     }
   ],
   "analytics_v2": {
@@ -34,19 +34,19 @@
     "countries": [
       {
         "country": "US",
-        "views": 421,
-        "ret_pct": 46.6
+        "views": 440,
+        "ret_pct": 46.2
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 407,
-        "ret_pct": 45.1
+        "views": 431,
+        "ret_pct": 46.1
       },
       {
         "source": "YT_SEARCH",
-        "views": 49,
+        "views": 64,
         "ret_pct": 49.1
       },
       {
@@ -60,26 +60,26 @@
         "ret_pct": 19.5
       },
       {
-        "source": "RELATED_VIDEO",
-        "views": 2,
-        "ret_pct": 65.3
+        "source": "SUBSCRIBER",
+        "views": 3,
+        "ret_pct": 2.0
       }
     ],
-    "avg_retention_pct": 43.1,
-    "watch_hours_28d": 2.9,
+    "avg_retention_pct": 42.6,
+    "watch_hours_28d": 3.1,
     "subs_gained_28d": 1,
-    "views_28d": 481
+    "views_28d": 523
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Inside a Silent [Ancient Shelter/Civilization] (Deep Sleep)",
-      "Falling Asleep in [Historical Location]: Ambient Sleep Story",
-      "The Quietest Night in [Ancient Era/Cosmic Setting] #SleepStories"
+      "Inside a Silent [Civilización/Lugar Histórico] #SleepStories",
+      "The Quietest Night in Ancient [Lugar Mítico] | Deep Sleep",
+      "Fall Asleep Inside a [Entorno Nocturno/Cosmológico] (Ambience)"
     ],
     "thumbnail_guidelines": [
-      "Iluminación nocturna suave con paleta oscura y toques cálidos (evitar azules saturados o blancos intensos que deslumbren).",
-      "Composición solitaria y atmosférica: un refugio, templo o paisaje sin figuras humanas en primer plano ni poses dramáticas.",
-      "Texto mínimo o nulo: máximo 2-3 palabras en tipografía serena y legible en modo oscuro para preservar el tono nocturno."
+      "Iluminación nocturna inmersiva: paletas oscuras con un único punto de luz cálida (antorcha, fuego o luna).",
+      "Enfoque en arquitectura atmosférica sin rostros humanos en primer plano para evocar soledad pacífica.",
+      "Composición cinematográfica minimalista sin texto agresivo que perturbe la sensación de calma."
     ],
     "recommended_hashtags": [
       "#SleepStories",
@@ -89,16 +89,16 @@
       "#NocturneAtlas"
     ],
     "topics_to_double_down": [
-      "Refugios y arquitectura solitaria nórdica/medieval con clima nocturno (estilo Viking Longhouse).",
-      "Santuarios arqueológicos místicos bajo la noche (Machu Picchu, templos egipcios, ruinas romanas).",
-      "Astronomía ancestral y navegación estelar serena en civilizaciones antiguas."
+      "Refugios nórdicos y vidas cotidianas vikingas bajo la nieve y el fuego.",
+      "Santuarios arqueológicos aislados de noche (Machu Picchu, templos egipcios).",
+      "Filosofía estoica aplicada a la quietud de la noche y el cosmos."
     ],
     "angles_to_avoid": [
-      "Filosofía abstracta o discursos hablados sin ancla visual de refugio acogedor.",
-      "Edición acelerada o cambios abruptos de audio que rompen la inducción al sueño y ahuyentan a la audiencia nocturna."
+      "Narrativas de guerras, conflicto bélico o ritmos rápidos que rompan la relajación.",
+      "Sonidos y efectos estridentes o cambios bruscos de iluminación en los visuales."
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$320 – $560 USD/mes",
-    "daily_action_summary": "Replicar la fórmula 'Inside a Silent...' en Shorts y reutilizar el metraje para publicar el primer video largo de 1 hora."
+    "daily_action_summary": "Extiende el éxito vikingo a un vídeo largo de 1 hora para convertir la fuerte retención de EE.UU. en horas reales."
   }
 }
