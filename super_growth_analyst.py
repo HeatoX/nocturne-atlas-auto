@@ -72,14 +72,18 @@ def _gemini_optimize(payload: Dict[str, Any]) -> Dict[str, Any]:
         f'"topics_to_double_down": ["3 temas ganadores"], "angles_to_avoid": ["2 ángulos débiles"], '
         f'"estimated_monetization_date": "Mes y año aprox. para monetizar según ritmo actual y nicho (ej. Ago–Oct 2027)", "estimated_monthly_usd": "Ingreso mensual estimado en USD al monetizar según nicho/idioma/RPM y tendencia (ej. $400–$1,100 USD/mes)", "daily_action_summary": "1 frase corta (máx 140 chars) en español"}}'
     )
-    for model_id in ("gemini-flash-latest", "gemini-flash-lite-latest"):
+    for model_id in ("gemini-flash-lite-latest", "gemini-flash-latest"):
         for key in keys:
             try:
-                client = genai.Client(api_key=key, http_options={"api_version": "v1beta"})
+                client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta", timeout=20_000))
                 resp = client.models.generate_content(model=model_id, contents=prompt, config=types.GenerateContentConfig(temperature=0.4, response_mime_type="application/json"))
                 txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", (getattr(resp, "text", "") or "").strip(), flags=re.I)
                 if txt:
-                    return json.loads(txt)
+                    data = json.loads(txt)
+                    if isinstance(data, list) and data and isinstance(data[0], dict):
+                        data = data[0]
+                    if isinstance(data, dict):
+                        return data
             except Exception:
                 continue
     return {}
@@ -156,11 +160,12 @@ def main() -> None:
     top3 = vids[:3]
     v2 = _fetch_analytics_v2(creds)
     ai = _gemini_optimize({"subs": subs, "views": total_views, "top": top3, "v2": v2})
+    if not isinstance(ai, dict):
+        ai = {}
 
     _real_eta, _real_usd = _compute_real_monetization_forecast(subs, total_views, vid_count, v2, 8.0, 14.0)
-    if isinstance(ai, dict):
-        ai["estimated_monetization_date"] = _real_eta
-        ai["estimated_monthly_usd"] = _real_usd
+    ai["estimated_monetization_date"] = _real_eta
+    ai["estimated_monthly_usd"] = _real_usd
 
     brain = {
         "updated_at": datetime.datetime.utcnow().isoformat(timespec="seconds"),
