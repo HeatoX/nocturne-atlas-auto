@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-27T01:10:58",
+  "updated_at": "2026-12-28T01:04:24",
   "channel": "NOCTURNE ATLAS",
   "subscribers": 1,
   "delta_subs": 0,
-  "total_views": 545,
-  "delta_views": 36,
-  "video_count": 13,
+  "total_views": 613,
+  "delta_views": 68,
+  "video_count": 15,
   "top_videos": [
     {
       "id": "4ge7BuJx6WY",
@@ -24,9 +24,9 @@
     {
       "id": "ycXZfbGImYY",
       "title": "The Quietest Night in Ancient Athens #SleepStories #Shorts",
-      "views": 67,
+      "views": 70,
       "likes": 3,
-      "score": 103
+      "score": 106
     }
   ],
   "analytics_v2": {
@@ -34,52 +34,52 @@
     "countries": [
       {
         "country": "US",
-        "views": 440,
-        "ret_pct": 46.2
+        "views": 520,
+        "ret_pct": 45.9
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 431,
-        "ret_pct": 46.1
+        "views": 504,
+        "ret_pct": 46.0
       },
       {
         "source": "YT_SEARCH",
-        "views": 64,
-        "ret_pct": 49.1
+        "views": 70,
+        "ret_pct": 46.0
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 18,
-        "ret_pct": 71.9
+        "views": 21,
+        "ret_pct": 66.5
       },
       {
         "source": "NO_LINK_OTHER",
-        "views": 3,
-        "ret_pct": 19.5
+        "views": 6,
+        "ret_pct": 17.1
       },
       {
         "source": "SUBSCRIBER",
-        "views": 3,
+        "views": 4,
         "ret_pct": 2.0
       }
     ],
-    "avg_retention_pct": 42.6,
-    "watch_hours_28d": 3.1,
+    "avg_retention_pct": 41.8,
+    "watch_hours_28d": 3.5,
     "subs_gained_28d": 1,
-    "views_28d": 523
+    "views_28d": 609
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Inside a Silent [Civilización/Lugar Histórico] #SleepStories",
-      "The Quietest Night in Ancient [Lugar Mítico] | Deep Sleep",
-      "Fall Asleep Inside a [Entorno Nocturno/Cosmológico] (Ambience)"
+      "Inside a Silent [Lugar Histórico] #SleepStories #Shorts",
+      "The Quietest Night in [Civilización Antigüa] #SleepStories #Shorts",
+      "Deep Sleep in an Ancient [Estructura/Lugar] #SleepStories #Shorts"
     ],
     "thumbnail_guidelines": [
-      "Iluminación nocturna inmersiva: paletas oscuras con un único punto de luz cálida (antorcha, fuego o luna).",
-      "Enfoque en arquitectura atmosférica sin rostros humanos en primer plano para evocar soledad pacífica.",
-      "Composición cinematográfica minimalista sin texto agresivo que perturbe la sensación de calma."
+      "Usar imágenes nocturnas o atardeceres de alta fidelidad visual de lugares históricos",
+      "Mantener la iluminación muy tenue y misteriosa para evocar sueño y calma",
+      "Evitar textos grandes y saturados; priorizar el minimalismo estético y relajante"
     ],
     "recommended_hashtags": [
       "#SleepStories",
@@ -89,16 +89,16 @@
       "#NocturneAtlas"
     ],
     "topics_to_double_down": [
-      "Refugios nórdicos y vidas cotidianas vikingas bajo la nieve y el fuego.",
-      "Santuarios arqueológicos aislados de noche (Machu Picchu, templos egipcios).",
-      "Filosofía estoica aplicada a la quietud de la noche y el cosmos."
+      "Vida cotidiana silenciosa en pueblos antiguos (Vikingos, Incas, Atenas)",
+      "Ambientes sonoros y visuales de refugios históricos nocturnos",
+      "Filosofía estoica y reflexión profunda para la hora de dormir"
     ],
     "angles_to_avoid": [
-      "Narrativas de guerras, conflicto bélico o ritmos rápidos que rompan la relajación.",
-      "Sonidos y efectos estridentes o cambios bruscos de iluminación en los visuales."
+      "Batallas ruidosas o eventos históricos llenos de acción y caos",
+      "Narrativas rápidas que estimulen en vez de relajar al espectador"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$320 – $560 USD/mes",
-    "daily_action_summary": "Extiende el éxito vikingo a un vídeo largo de 1 hora para convertir la fuerte retención de EE.UU. en horas reales."
+    "daily_action_summary": "Publica 1 Short diario sobre refugios históricos silenciosos y responde comentarios."
   }
 }
