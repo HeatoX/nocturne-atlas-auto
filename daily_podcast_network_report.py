@@ -69,7 +69,7 @@ def _inspect_show(show: Dict[str, Any]) -> Dict[str, Any]:
                 if eurl:
                     hr = requests.head(eurl, allow_redirects=True, timeout=15, headers={"User-Agent": "Spotify/1.0"})
                     audio_ctype = str(hr.headers.get("Content-Type") or "").lower()
-                    audio_ok = (hr.status_code == 200) and ("audio/mpeg" in audio_ctype)
+                    audio_ok = (hr.status_code == 200) and any(t in audio_ctype for t in ("audio/mpeg", "audio/mp3"))
     except Exception as exc:
         logger.warning("RSS/Audio check error (%s): %s", show["name"], exc)
 
