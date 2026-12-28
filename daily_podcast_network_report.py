@@ -1,9 +1,10 @@
-"""Daily 9:08 PM Network Podcast Report ($0) -> Telegram.
+"""Daily 9:08 PM Network Podcast Health Report ($0) -> Telegram.
 
-Monitors all 6 autonomous podcasts across Spotify, Apple Podcasts & Amazon Music:
-- Live RSS feed health (HTTP 200) & total episodes published
-- Real cross-platform MP3 download/stream counts from GitHub Releases API (+24h delta)
-- Deterministic CPM-based monthly revenue projection (zero LLM hallucination)
+Monitors the 3 active spoken podcasts (Nocturne Atlas, Obsidian Mind, Vitalis Lab):
+- Live RSS feed health (HTTP 200) & total episodes published (+24h new episodes)
+- Live audio enclosure MIME check (HTTP 200 + Content-Type: audio/mpeg)
+- Honest reminder that real human plays are tracked in Spotify, Apple & Amazon consoles
+  (never inflates bot crawler downloads into fake plays or fake CPM revenue).
 """
 
 from __future__ import annotations
@@ -25,9 +26,9 @@ ROOT = Path(__file__).resolve().parent
 HISTORY_FILE = ROOT / "brain" / "podcast_metrics_history.json"
 
 PODCAST_NETWORK: List[Dict[str, Any]] = [
-    {"name": "Nocturne Atlas", "emoji": "🌙", "repo": "HeatoX/nocturne-atlas-auto", "rss": "https://heatox.github.io/nocturne-atlas-auto/podcast.xml", "cpm": 22.0},
-    {"name": "Obsidian Mind", "emoji": "♟️", "repo": "HeatoX/obsidian-mind-auto", "rss": "https://heatox.github.io/obsidian-mind-auto/podcast.xml", "cpm": 20.0},
-    {"name": "Vitalis Lab", "emoji": "🧬", "repo": "HeatoX/vitalis-lab-auto", "rss": "https://heatox.github.io/vitalis-lab-auto/podcast.xml", "cpm": 25.0},
+    {"name": "Nocturne Atlas", "emoji": "🌙", "rss": "https://heatox.github.io/nocturne-atlas-auto/podcast.xml"},
+    {"name": "Obsidian Mind", "emoji": "♟️", "rss": "https://heatox.github.io/obsidian-mind-auto/podcast.xml"},
+    {"name": "Vitalis Lab", "emoji": "🧬", "rss": "https://heatox.github.io/vitalis-lab-auto/podcast.xml"},
 ]
 
 
@@ -46,12 +47,14 @@ def _save_history(data: Dict[str, Any]) -> None:
     HISTORY_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
-def _inspect_show(show: Dict[str, Any], gh_token: str) -> Dict[str, Any]:
+def _inspect_show(show: Dict[str, Any]) -> Dict[str, Any]:
     rss_ok = False
+    audio_ok = False
+    audio_ctype = ""
     ep_count = 0
     latest_ep = "—"
     try:
-        r = requests.get(show["rss"], timeout=20)
+        r = requests.get(show["rss"], timeout=20, headers={"User-Agent": "PodcastHealthMonitor/1.0"})
         if r.status_code == 200:
             rss_ok = True
             root = ET.fromstring(r.content)
@@ -60,38 +63,24 @@ def _inspect_show(show: Dict[str, Any], gh_token: str) -> Dict[str, Any]:
             if items:
                 t_el = items[0].find("title")
                 if t_el is not None and t_el.text:
-                    latest_ep = t_el.text.strip()[:48]
+                    latest_ep = t_el.text.strip()[:52]
+                enc = items[0].find("enclosure")
+                eurl = enc.attrib.get("url", "") if enc is not None else ""
+                if eurl:
+                    hr = requests.head(eurl, allow_redirects=True, timeout=15, headers={"User-Agent": "Spotify/1.0"})
+                    audio_ctype = str(hr.headers.get("Content-Type") or "").lower()
+                    audio_ok = (hr.status_code == 200) and ("audio/mpeg" in audio_ctype)
     except Exception as exc:
-        logger.warning("RSS check error (%s): %s", show["name"], exc)
-
-    total_dl = 0
-    top_ep = ""
-    top_dl = -1
-    headers = {"Accept": "application/vnd.github+json"}
-    if gh_token:
-        headers["Authorization"] = f"Bearer {gh_token}"
-    try:
-        rel = requests.get(f"https://api.github.com/repos/{show['repo']}/releases/tags/podcast-audio", headers=headers, timeout=20)
-        if rel.status_code == 200:
-            for asset in rel.json().get("assets", []):
-                if str(asset.get("name", "")).lower().endswith(".mp3"):
-                    cnt = int(asset.get("download_count", 0))
-                    total_dl += cnt
-                    if cnt > top_dl:
-                        top_dl = cnt
-                        top_ep = str(asset.get("name", ""))[:40]
-    except Exception as exc:
-        logger.warning("GitHub Releases API error (%s): %s", show["name"], exc)
+        logger.warning("RSS/Audio check error (%s): %s", show["name"], exc)
 
     return {
         "name": show["name"],
         "emoji": show["emoji"],
         "rss_ok": rss_ok,
+        "audio_ok": audio_ok,
+        "audio_ctype": audio_ctype,
         "episodes": ep_count,
         "latest_ep": latest_ep,
-        "downloads": total_dl,
-        "top_ep": top_ep,
-        "cpm": show["cpm"],
     }
 
 
@@ -106,54 +95,44 @@ def _send_telegram(text: str) -> None:
     if r.status_code != 200:
         logger.warning("Telegram returned %d: %s", r.status_code, r.text[:200])
     else:
-        logger.info("✅ Daily Podcast Report sent to Telegram.")
+        logger.info("✅ Daily Podcast Health Report sent to Telegram.")
 
 
 def main() -> None:
-    gh_token = os.getenv("GITHUB_TOKEN", "").strip()
     hist = _load_history()
-    prev_map: Dict[str, int] = {}
+    prev_eps: Dict[str, int] = {}
     if hist.get("snapshots"):
         last = hist["snapshots"][-1]
         for s in last.get("shows", []):
-            prev_map[s["name"]] = int(s.get("downloads", 0))
+            prev_eps[s["name"]] = int(s.get("episodes", 0))
 
-    results = [_inspect_show(s, gh_token) for s in PODCAST_NETWORK]
+    results = [_inspect_show(s) for s in PODCAST_NETWORK]
     today = datetime.date.today().isoformat()
 
     total_eps = 0
-    total_dl = 0
-    total_delta = 0
-    est_monthly_usd = 0.0
+    total_new = 0
     lines = [
-        f"🎙️📊 REPORTE DIARIO DE PODCASTS ({today})",
-        "Spotify + Apple Podcasts + Amazon Music",
+        f"🎙️ REPORTE DIARIO DE PODCASTS ({today})",
+        "Salud técnica RSS + Audio (Spotify / Apple / Amazon)",
         "",
     ]
 
     for r in results:
-        prev = prev_map.get(r["name"], r["downloads"])
-        delta = max(0, r["downloads"] - prev)
+        prev = prev_eps.get(r["name"], r["episodes"])
+        new_ep = max(0, r["episodes"] - prev)
         total_eps += r["episodes"]
-        total_dl += r["downloads"]
-        total_delta += delta
+        total_new += new_ep
 
-        # Deterministic 30-day projection from daily rate (fallback to cumulative/7 on day 1)
-        daily_rate = delta if prev_map else max(0.0, r["downloads"] / 7.0)
-        monthly_listens = daily_rate * 30.0
-        show_usd = (monthly_listens / 1000.0) * float(r["cpm"])
-        est_monthly_usd += show_usd
-
-        status = "✅" if r["rss_ok"] else "⚠️ RSS"
-        delta_str = f" (+{delta} hoy)" if delta > 0 else ""
-        lines.append(f"{r['emoji']} {r['name']} {status}")
-        lines.append(f"   📻 {r['episodes']} ep. | 🎧 {r['downloads']} escuchas/descargas{delta_str}")
+        rss_badge = "RSS ✅" if r["rss_ok"] else "RSS ⚠️"
+        aud_badge = "MP3 ✅" if r["audio_ok"] else f"MP3 ⚠️ ({r['audio_ctype'] or 'err'})"
+        new_str = f" (+{new_ep} hoy)" if new_ep > 0 else ""
+        lines.append(f"{r['emoji']} {r['name']} — {rss_badge} | {aud_badge}")
+        lines.append(f"   📻 {r['episodes']} ep.{new_str} | Último: {r['latest_ep']}")
 
     lines += [
         "",
-        f"📈 TOTAL RED (6 Podcasts): {total_eps} episodios | {total_dl} escuchas/descargas (+{total_delta} hoy)",
-        f"💰 Estimado mensual (CPM real podcast): ${est_monthly_usd:,.2f}/mes",
-        "ℹ️ Nota: El desglose exacto por plataforma/pagos se revisa directo en creators.spotify.com y podcastsconnect.apple.com.",
+        f"📈 TOTAL RED: {total_eps} episodios activos (+{total_new} hoy)",
+        "ℹ️ Reproducciones y seguidores reales se ven en creators.spotify.com, podcastsconnect.apple.com y podcasters.amazon.com.",
     ]
 
     _send_telegram("\n".join(lines))
@@ -161,8 +140,10 @@ def main() -> None:
     hist.setdefault("snapshots", []).append({
         "date": today,
         "total_episodes": total_eps,
-        "total_downloads": total_dl,
-        "shows": [{"name": r["name"], "episodes": r["episodes"], "downloads": r["downloads"]} for r in results],
+        "shows": [
+            {"name": r["name"], "episodes": r["episodes"], "rss_ok": r["rss_ok"], "audio_ok": r["audio_ok"]}
+            for r in results
+        ],
     })
     _save_history(hist)
 

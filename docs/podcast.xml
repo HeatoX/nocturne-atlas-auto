@@ -6,7 +6,7 @@
     <description>Calm, slow-paced nocturnal documentaries about ancient history, forgotten civilizations, and deep space engineered to help you fall asleep peacefully.</description>
     <language>en-us</language>
     <copyright>© 2026 Nocturne Atlas</copyright>
-    <lastBuildDate>Mon, 28 Dec 2026 00:39:50 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 18:54:36 +0000</lastBuildDate>
     <atom:link href="https://heatox.github.io/nocturne-atlas-auto/podcast.xml" rel="self" type="application/rss+xml"/>
     <itunes:author>Nocturne Atlas</itunes:author>
     <itunes:summary>Calm, slow-paced nocturnal documentaries about ancient history, forgotten civilizations, and deep space engineered to help you fall asleep peacefully.</itunes:summary>
@@ -67,7 +67,7 @@ Dim the lights, lower the volume, and drift into deep sleep with 4Hz Theta noctu
 Watch the full video on YouTube: https://youtu.be/NcPl0-8nT04</itunes:summary>
       <pubDate>Mon, 28 Dec 2026 00:39:50 +0000</pubDate>
       <guid isPermaLink="false">nocturne-atlas-20261228_0039-Fall_Asleep_Inside_a_Sil</guid>
-      <enclosure url="https://github.com/HeatoX/nocturne-atlas-auto/releases/download/podcast-audio/ep_20261228_0039_Fall_Asleep_Inside_a_Silent_Stellar_Nursery_Cosmic_Ambie.mp3" length="33875897" type="audio/mpeg"/>
+      <enclosure url="https://heatox.github.io/nocturne-atlas-auto/audio/ep_20261228_0039_Fall_Asleep_Inside_a_Silent_Stellar_Nursery_Cosmic_Ambie.mp3" length="25407000" type="audio/mpeg"/>
       <itunes:duration>00:35:17</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
@@ -98,7 +98,7 @@ Dim the lights, lower the volume, and drift peacefully into deep sleep with Noct
 Watch the full video on YouTube: https://youtu.be/Lag1i0c9Ktk</itunes:summary>
       <pubDate>Fri, 25 Dec 2026 00:37:24 +0000</pubDate>
       <guid isPermaLink="false">nocturne-atlas-20261225_0037-Wayfinding_by_Starlight_</guid>
-      <enclosure url="https://github.com/HeatoX/nocturne-atlas-auto/releases/download/podcast-audio/ep_20261225_0037_Wayfinding_by_Starlight_Along_the_Ancient_Nile_Sleep_Sto.mp3" length="13070306" type="audio/mpeg"/>
+      <enclosure url="https://heatox.github.io/nocturne-atlas-auto/audio/ep_20261225_0037_Wayfinding_by_Starlight_Along_the_Ancient_Nile_Sleep_Sto.mp3" length="9802807" type="audio/mpeg"/>
       <itunes:duration>00:13:37</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
@@ -115,7 +115,7 @@ Watch the full video on YouTube: https://www.youtube.com/@NocturneAtlasWorld</de
 Watch the full video on YouTube: https://www.youtube.com/@NocturneAtlasWorld</itunes:summary>
       <pubDate>Wed, 23 Dec 2026 00:45:58 +0000</pubDate>
       <guid isPermaLink="false">nocturne-atlas-20261223_0045-Welcome_to_Nocturne_Atla</guid>
-      <enclosure url="https://github.com/HeatoX/nocturne-atlas-auto/releases/download/podcast-audio/ep_20261223_0045_Welcome_to_Nocturne_Atlas_Official_Trailer.mp3" length="322438" type="audio/mpeg"/>
+      <enclosure url="https://heatox.github.io/nocturne-atlas-auto/audio/ep_20261223_0045_Welcome_to_Nocturne_Atlas_Official_Trailer.mp3" length="241877" type="audio/mpeg"/>
       <itunes:duration>00:00:22</itunes:duration>
       <itunes:explicit>false</itunes:explicit>
       <itunes:episodeType>full</itunes:episodeType>
