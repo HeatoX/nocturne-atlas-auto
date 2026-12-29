@@ -11,6 +11,7 @@ import re
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from urllib.parse import quote_plus
 
 import requests
 
@@ -237,13 +238,22 @@ def main() -> None:
         ch_lines.append(f"{rm:02d}:{rs:02d} Deep Sleep Rain & Dark Screen (4Hz Theta)")
         chapters_txt = "\n".join(ch_lines)
 
+        clean_ebay_q = re.sub(r"\s+", " ", re.sub(r"[^A-Za-z0-9\s\-]", " ", topic.get("title", ""))).strip()[:65]
+        ebay_book_url = (
+            f"https://www.ebay.com/sch/i.html?_nkw={quote_plus((clean_ebay_q + ' history book').strip())}"
+            "&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338932253"
+            "&customid=nocturne-atlas&toolid=10001&mkevt=1"
+        )
         yt_title = pkg.get("youtube_title") or f"{topic['title']} | History to Fall Asleep To (Dark Screen)"
         yt_desc = (
             f"🌙 {pkg.get('description_intro', topic['hook'])}\n\n"
             f"Dim the lights, lower the volume, and drift into deep sleep with 4Hz Theta nocturnal soundscapes and a soothing dark-screen ending.\n\n"
             f"🎧 Listen on Spotify: https://open.spotify.com/show/3iWONu98B2DGRLFhQq2fYj\n\n"
+            f"📚 Explore books on this era (eBay): {ebay_book_url}\n"
+            f"😴 Sleep headphones for dark-screen listening (eBay): https://www.ebay.com/sch/i.html?_nkw=sleep+headphones+headband&mkcid=1&mkrid=711-53200-19255-0&siteid=0&campid=5338932253&customid=nocturne-atlas&toolid=10001&mkevt=1\n\n"
             f"⏱️ CHAPTERS:\n{chapters_txt}\n\n"
             f"✨ Subscribe to @NocturneAtlasWorld for calm 1080p sleep documentaries every week.\n\n"
+            f"Disclosure: When you click on links to eBay in this description and make a purchase, this channel may earn a commission through the eBay Partner Network (at no extra cost to you).\n\n"
             f"#SleepStories #HistoryForSleep #BoringHistoryForSleep #DarkScreenSleep #NocturneAtlas{ai_ht}"
         )
         tags = list(dict.fromkeys((pkg.get("tags") or []) + ["sleep stories", "boring history for sleep", "dark screen sleep", "nocturne atlas", "fall asleep fast", "calm documentary", "4hz theta sleep"]))
