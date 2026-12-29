@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-28T01:04:24",
+  "updated_at": "2026-12-29T01:04:27",
   "channel": "NOCTURNE ATLAS",
   "subscribers": 1,
   "delta_subs": 0,
-  "total_views": 613,
-  "delta_views": 68,
-  "video_count": 15,
+  "total_views": 679,
+  "delta_views": 66,
+  "video_count": 16,
   "top_videos": [
     {
       "id": "4ge7BuJx6WY",
@@ -34,25 +34,25 @@
     "countries": [
       {
         "country": "US",
-        "views": 520,
-        "ret_pct": 45.9
+        "views": 559,
+        "ret_pct": 47.2
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 504,
-        "ret_pct": 46.0
+        "views": 538,
+        "ret_pct": 47.4
       },
       {
         "source": "YT_SEARCH",
-        "views": 70,
-        "ret_pct": 46.0
+        "views": 77,
+        "ret_pct": 44.5
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 21,
-        "ret_pct": 66.5
+        "views": 26,
+        "ret_pct": 59.5
       },
       {
         "source": "NO_LINK_OTHER",
@@ -65,21 +65,21 @@
         "ret_pct": 2.0
       }
     ],
-    "avg_retention_pct": 41.8,
-    "watch_hours_28d": 3.5,
+    "avg_retention_pct": 42.7,
+    "watch_hours_28d": 3.8,
     "subs_gained_28d": 1,
-    "views_28d": 609
+    "views_28d": 655
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Inside a Silent [Lugar Histórico] #SleepStories #Shorts",
-      "The Quietest Night in [Civilización Antigüa] #SleepStories #Shorts",
-      "Deep Sleep in an Ancient [Estructura/Lugar] #SleepStories #Shorts"
+      "Inside a Silent [Ubicación Histórica] #SleepStories #Shorts",
+      "The Quietest Night in [Imperio/Ciudad Antigüedad] #SleepStories #Shorts",
+      "What Silence Felt Like Inside [Lugar Icónico] #SleepStories #Shorts"
     ],
     "thumbnail_guidelines": [
-      "Usar imágenes nocturnas o atardeceres de alta fidelidad visual de lugares históricos",
-      "Mantener la iluminación muy tenue y misteriosa para evocar sueño y calma",
-      "Evitar textos grandes y saturados; priorizar el minimalismo estético y relajante"
+      "Usa paleta de colores ultra oscura con iluminación cálida de antorchas o luz estelar",
+      "Mantén una estética cinematográfica y minimalista sin textos saturados",
+      "Enfócate en paisajes o interiores nocturnos detallados para generar curiosidad instantánea"
     ],
     "recommended_hashtags": [
       "#SleepStories",
@@ -89,16 +89,16 @@
       "#NocturneAtlas"
     ],
     "topics_to_double_down": [
-      "Vida cotidiana silenciosa en pueblos antiguos (Vikingos, Incas, Atenas)",
-      "Ambientes sonoros y visuales de refugios históricos nocturnos",
-      "Filosofía estoica y reflexión profunda para la hora de dormir"
+      "Vida cotidiana silenciosa en asentamientos vikingos y nórdicos",
+      "Ruinas antiguas y maravillas del mundo antiguo de noche (Machu Picchu, Atenas)",
+      "Filosofía estoica aplicada al descanso y la quietud nocturna"
     ],
     "angles_to_avoid": [
-      "Batallas ruidosas o eventos históricos llenos de acción y caos",
-      "Narrativas rápidas que estimulen en vez de relajar al espectador"
+      "Contenido enfocado en batallas ruidosas o acción diurna en lugar de paz nocturna",
+      "Narrativas históricas densas sin enfoque sensorial o relajante para dormir"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$320 – $560 USD/mes",
-    "daily_action_summary": "Publica 1 Short diario sobre refugios históricos silenciosos y responde comentarios."
+    "daily_action_summary": "Publica 1 Short diario sobre historia antigua silenciosa optimizado para retención nocturna."
   }
 }
