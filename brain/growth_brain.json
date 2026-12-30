@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-29T01:04:27",
+  "updated_at": "2026-12-30T01:04:27",
   "channel": "NOCTURNE ATLAS",
   "subscribers": 1,
   "delta_subs": 0,
-  "total_views": 679,
-  "delta_views": 66,
-  "video_count": 16,
+  "total_views": 682,
+  "delta_views": 3,
+  "video_count": 18,
   "top_videos": [
     {
       "id": "4ge7BuJx6WY",
       "title": "Inside a Silent Viking Longhouse #SleepStories #Shorts",
-      "views": 246,
+      "views": 247,
       "likes": 7,
-      "score": 330
+      "score": 331
     },
     {
       "id": "OubNNIPrTco",
@@ -34,52 +34,52 @@
     "countries": [
       {
         "country": "US",
-        "views": 559,
-        "ret_pct": 47.2
+        "views": 581,
+        "ret_pct": 46.5
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 538,
-        "ret_pct": 47.4
+        "views": 553,
+        "ret_pct": 46.7
       },
       {
         "source": "YT_SEARCH",
-        "views": 77,
-        "ret_pct": 44.5
+        "views": 82,
+        "ret_pct": 42.8
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 26,
-        "ret_pct": 59.5
+        "views": 25,
+        "ret_pct": 57.8
+      },
+      {
+        "source": "RELATED_VIDEO",
+        "views": 7,
+        "ret_pct": 10.6
       },
       {
         "source": "NO_LINK_OTHER",
         "views": 6,
         "ret_pct": 17.1
-      },
-      {
-        "source": "SUBSCRIBER",
-        "views": 4,
-        "ret_pct": 2.0
       }
     ],
-    "avg_retention_pct": 42.7,
+    "avg_retention_pct": 33.4,
     "watch_hours_28d": 3.8,
     "subs_gained_28d": 1,
-    "views_28d": 655
+    "views_28d": 680
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Inside a Silent [Ubicación Histórica] #SleepStories #Shorts",
-      "The Quietest Night in [Imperio/Ciudad Antigüedad] #SleepStories #Shorts",
-      "What Silence Felt Like Inside [Lugar Icónico] #SleepStories #Shorts"
+      "Inside a Silent [Lugar Histórico] #SleepStories #Shorts",
+      "The Quietest Night in [Civilización Antigüedad] #SleepStories #Shorts",
+      "Deep Space Calm: [Fenómeno Cósmico] for Sleep #Shorts"
     ],
     "thumbnail_guidelines": [
-      "Usa paleta de colores ultra oscura con iluminación cálida de antorchas o luz estelar",
-      "Mantén una estética cinematográfica y minimalista sin textos saturados",
-      "Enfócate en paisajes o interiores nocturnos detallados para generar curiosidad instantánea"
+      "Usar paletas de colores oscuras, nocturnas y minimalistas con contraste azul medianoche o violeta",
+      "Incluir elementos visuales misteriosos o históricos de baja saturación para inducir calma",
+      "Evitar textos grandes y saturados; priorizar una imagen atmosférica limpia con una sola palabra clave"
     ],
     "recommended_hashtags": [
       "#SleepStories",
@@ -89,16 +89,16 @@
       "#NocturneAtlas"
     ],
     "topics_to_double_down": [
-      "Vida cotidiana silenciosa en asentamientos vikingos y nórdicos",
-      "Ruinas antiguas y maravillas del mundo antiguo de noche (Machu Picchu, Atenas)",
-      "Filosofía estoica aplicada al descanso y la quietud nocturna"
+      "Vidas cotidianas y refugios silenciosos en la época vikinga",
+      "Arquitectura y templos olvidados de los Andes y Machu Picchu",
+      "Atmósferas nocturnas y filosofía estoica en la antigua Grecia y Roma"
     ],
     "angles_to_avoid": [
-      "Contenido enfocado en batallas ruidosas o acción diurna en lugar de paz nocturna",
-      "Narrativas históricas densas sin enfoque sensorial o relajante para dormir"
+      "Narrativas bélicas o con conflictos ruidosos que alteren el sueño",
+      "Datos históricos acelerados o formato de píldora informativa rápida"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$320 – $560 USD/mes",
-    "daily_action_summary": "Publica 1 Short diario sobre historia antigua silenciosa optimizado para retención nocturna."
+    "daily_action_summary": "Publica 1 Short nocturno diario sobre refugios históricos silenciosos y responde comentarios."
   }
 }
