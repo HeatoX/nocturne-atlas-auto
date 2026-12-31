@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-30T01:04:27",
+  "updated_at": "2026-12-31T01:04:27",
   "channel": "NOCTURNE ATLAS",
   "subscribers": 1,
   "delta_subs": 0,
-  "total_views": 682,
-  "delta_views": 3,
-  "video_count": 18,
+  "total_views": 769,
+  "delta_views": 87,
+  "video_count": 19,
   "top_videos": [
     {
       "id": "4ge7BuJx6WY",
@@ -41,12 +41,12 @@
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 553,
+        "views": 552,
         "ret_pct": 46.7
       },
       {
         "source": "YT_SEARCH",
-        "views": 82,
+        "views": 85,
         "ret_pct": 42.8
       },
       {
@@ -65,21 +65,21 @@
         "ret_pct": 17.1
       }
     ],
-    "avg_retention_pct": 33.4,
+    "avg_retention_pct": 33.1,
     "watch_hours_28d": 3.8,
     "subs_gained_28d": 1,
-    "views_28d": 680
+    "views_28d": 682
   },
   "ai_recommendations": {
     "winning_title_formulas": [
       "Inside a Silent [Lugar Histórico] #SleepStories #Shorts",
-      "The Quietest Night in [Civilización Antigüedad] #SleepStories #Shorts",
-      "Deep Space Calm: [Fenómeno Cósmico] for Sleep #Shorts"
+      "The Quietest Night in [Civilización Antigüa] #SleepStories #Shorts",
+      "How [Personaje/Pueblo] Found Peace in the Dark #SleepStories #Shorts"
     ],
     "thumbnail_guidelines": [
-      "Usar paletas de colores oscuras, nocturnas y minimalistas con contraste azul medianoche o violeta",
-      "Incluir elementos visuales misteriosos o históricos de baja saturación para inducir calma",
-      "Evitar textos grandes y saturados; priorizar una imagen atmosférica limpia con una sola palabra clave"
+      "Usar imágenes oscuras, atmosféricas y misteriosas de historia antigua o espacio profundo",
+      "Incluir texto mínimo, grande y de alto contraste en el centro para lectura rápida",
+      "Mantener una paleta de colores nocturna (azul oscuro, negro, tonos ámbar suaves)"
     ],
     "recommended_hashtags": [
       "#SleepStories",
@@ -89,16 +89,16 @@
       "#NocturneAtlas"
     ],
     "topics_to_double_down": [
-      "Vidas cotidianas y refugios silenciosos en la época vikinga",
-      "Arquitectura y templos olvidados de los Andes y Machu Picchu",
-      "Atmósferas nocturnas y filosofía estoica en la antigua Grecia y Roma"
+      "Vidas cotidianas silenciosas en civilizaciones antiguas (Vikingos, Incas, Atenas)",
+      "Astronomía y misterios del espacio profundo para dormir",
+      "Filosofía estoica aplicada al descanso nocturno"
     ],
     "angles_to_avoid": [
-      "Narrativas bélicas o con conflictos ruidosos que alteren el sueño",
-      "Datos históricos acelerados o formato de píldora informativa rápida"
+      "Batallas ruidosas o eventos bélicos estresantes",
+      "Narrativas rápidas que requieran demasiada atención cognitiva"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$320 – $560 USD/mes",
-    "daily_action_summary": "Publica 1 Short nocturno diario sobre refugios históricos silenciosos y responde comentarios."
+    "daily_action_summary": "Publica 1 Short diario sobre historia silenciosa y responde comentarios en menos de 1 hora."
   }
 }
