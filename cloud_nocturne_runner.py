@@ -1,8 +1,9 @@
-"""Nocturne Atlas (@NocturneAtlas) — Autonomous $0 Cloud Runner."""
+"""Nocturne Atlas (@NocturneAtlasWorld) — Autonomous $0 Cloud Runner."""
 
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import logging
 import os
@@ -108,6 +109,20 @@ def _pick_fresh_topic(state: Dict[str, Any], forced_title: str = "") -> Dict[str
     return random.choice(SLEEP_TOPICS)
 
 
+def _compute_bedtime_publish_at_iso(mode: str) -> Optional[str]:
+    """Schedule premiere for US bedtime peak (Long: 01:00 UTC = 8 PM EST; Short: 23:30 UTC = 6:30 PM EST)."""
+    now = datetime.datetime.now(datetime.timezone.utc)
+    if mode == "long":
+        target = now.replace(hour=1, minute=0, second=0, microsecond=0)
+        if target <= now:
+            target += datetime.timedelta(days=1)
+    else:
+        target = now.replace(hour=23, minute=30, second=0, microsecond=0)
+    if (target - now).total_seconds() < 900:
+        return None
+    return target.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def _upload_to_youtube(
     video_path: Path,
     title: str,
@@ -115,6 +130,7 @@ def _upload_to_youtube(
     tags: List[str],
     thumbnail_path: Optional[Path] = None,
     privacy: str = "public",
+    publish_at_iso: Optional[str] = None,
 ) -> str:
     if not TOKEN_FILE.is_file() or TOKEN_FILE.stat().st_size < 20:
         logger.info("No OAuth token found (%s); skipping YouTube upload.", TOKEN_FILE.name)
@@ -131,6 +147,16 @@ def _upload_to_youtube(
         TOKEN_FILE.write_text(creds.to_json(), encoding="utf-8")
 
     yt = build("youtube", "v3", credentials=creds)
+    status_body: Dict[str, Any] = {
+        "privacyStatus": privacy,
+        "selfDeclaredMadeForKids": False,
+        "embeddable": True,
+    }
+    if publish_at_iso and privacy == "public":
+        status_body["privacyStatus"] = "private"
+        status_body["publishAt"] = publish_at_iso
+        logger.info("Scheduled US bedtime premiere: %s", publish_at_iso)
+
     body = {
         "snippet": {
             "title": title[:98],
@@ -140,11 +166,7 @@ def _upload_to_youtube(
             "defaultLanguage": "en",
             "defaultAudioLanguage": "en",
         },
-        "status": {
-            "privacyStatus": privacy,
-            "selfDeclaredMadeForKids": False,
-            "embeddable": True,
-        },
+        "status": status_body,
     }
     media = MediaFileUpload(str(video_path), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
     req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
@@ -172,13 +194,14 @@ def _upload_to_youtube(
     return url
 
 
-def _notify_telegram(title: str, url: str, mode: str, dur_min: float, podcast_url: str = "") -> None:
+def _notify_telegram(title: str, url: str, mode: str, dur_min: float, podcast_url: str = "", publish_at_iso: Optional[str] = None) -> None:
     token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
     if not token or not chat_id:
         return
+    sched = f"\n📅 Estreno hora dormir EE. UU.: {publish_at_iso}" if publish_at_iso else ""
     tag = "🌙 *NOCTURNE ATLAS — Sleep Documentary*" if mode == "long" else "✨ *NOCTURNE ATLAS — Nocturnal Short*"
-    msg = f"{tag}\n\n🎬 *{title}*\n⏱️ Duración: {dur_min:.1f} min\n"
+    msg = f"{tag}\n\n🎬 *{title}*\n⏱️ Duración: {dur_min:.1f} min{sched}\n"
     if url:
         msg += f"🔗 YouTube: {url}\n"
     if podcast_url:
@@ -197,7 +220,10 @@ def main() -> None:
     parser.add_argument("--title", type=str, default="")
     parser.add_argument("--upload-youtube", action="store_true")
     parser.add_argument("--privacy", type=str, default=os.getenv("YOUTUBE_PRIVACY", "public"))
+    parser.add_argument("--publish-now", action="store_true", help="Skip US bedtime publishAt scheduling")
     args = parser.parse_args()
+
+    publish_at_iso = None if (args.publish_now or args.privacy != "public") else _compute_bedtime_publish_at_iso(args.mode)
 
     t0 = time.time()
     state = _load_state()
@@ -225,8 +251,15 @@ def main() -> None:
         audio_m4a, total_dur, voice_dur = mix_sleep_audio_master(voice_mp3, out_dir / "master.m4a", tail_ambient_sec=1200, is_short=False)
         srt_file = build_synced_sleep_srt(full_narration, voice_dur, out_dir / "sleep_subs.srt", words_per_line=9)
 
-        clips = fetch_nocturne_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "deep_space"), out_dir / "clips", 1920, 1080, count=10)
-        video_mp4, thumb_bg = render_sleep_cinema_video(clips, audio_m4a, total_dur, out_dir / "nocturne_sleep_doc.mp4", srt_file, 1920, 1080, voice_dur=voice_dur)
+        ch_queries: List[str] = []
+        for ch in chapters:
+            if isinstance(ch.get("video_queries"), list):
+                ch_queries.extend(str(q).strip() for q in ch["video_queries"] if str(q).strip())
+        ch_queries.extend(pkg.get("video_queries") or [])
+        clips = fetch_nocturne_cinema_clips(ch_queries, topic.get("pillar", "deep_space"), out_dir / "clips", 1920, 1080, count=32)
+        video_mp4, thumb_bg = render_sleep_cinema_video(
+            clips, audio_m4a, total_dur, out_dir / "nocturne_sleep_doc.mp4", srt_file, 1920, 1080, voice_dur=voice_dur, chapters=chapters,
+        )
         thumb_jpg = generate_sleep_thumbnail(thumb_bg, pkg.get("thumbnail_headline") or topic["title"], out_dir / "thumb.jpg", int(round(total_dur / 60)))
 
         ch_lines = []
@@ -257,7 +290,7 @@ def main() -> None:
             f"#SleepStories #HistoryForSleep #BoringHistoryForSleep #DarkScreenSleep #NocturneAtlas{ai_ht}"
         )
         tags = list(dict.fromkeys((pkg.get("tags") or []) + ["sleep stories", "boring history for sleep", "dark screen sleep", "nocturne atlas", "fall asleep fast", "calm documentary", "4hz theta sleep"]))
-        yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, thumb_jpg, privacy=args.privacy) if args.upload_youtube else ""
+        yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, thumb_jpg, privacy=args.privacy, publish_at_iso=publish_at_iso) if args.upload_youtube else ""
         if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
             raise RuntimeError("Failed uploading Long Sleep Documentary to YouTube.")
         podcast_url = ""
@@ -285,17 +318,18 @@ def main() -> None:
             ) or ""
         except Exception as _pe:
             logger.warning("Podcast hook skipped: %s", _pe)
-        _notify_telegram(yt_title, yt_url, "long", total_dur / 60.0, podcast_url=podcast_url)
+        _notify_telegram(yt_title, yt_url, "long", total_dur / 60.0, podcast_url=podcast_url, publish_at_iso=publish_at_iso)
     else:
         logger.info("✨ Producing 1080p Hypnotic Nocturnal Short: %s", topic["title"])
         pkg = generate_sleep_short_script(topic)
         narration = pkg["narration"]
         hook_banner = pkg.get("hook_banner") or "ANCIENT NIGHT SOUNDS"
+        era_badge = pkg.get("era_badge") or ""
         voice_mp3 = synthesize_sleep_voice(narration, out_dir / "voice_short.mp3", is_short=True)
         audio_m4a, total_dur, voice_dur = mix_sleep_audio_master(voice_mp3, out_dir / "master_short.m4a", tail_ambient_sec=2, is_short=True)
-        ass_file = build_nocturne_short_ass(narration, voice_dur, out_dir / "subs.ass", hook_banner=hook_banner)
+        ass_file = build_nocturne_short_ass(narration, voice_dur, out_dir / "subs.ass", hook_banner=hook_banner, era_badge=era_badge)
 
-        clips = fetch_nocturne_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "deep_space"), out_dir / "clips_s", 1080, 1920, count=8)
+        clips = fetch_nocturne_cinema_clips(pkg.get("video_queries") or [], topic.get("pillar", "deep_space"), out_dir / "clips_s", 1080, 1920, count=14)
         video_mp4, _ = render_sleep_cinema_video(clips, audio_m4a, total_dur, out_dir / "nocturne_short.mp4", ass_file, 1080, 1920)
 
         yt_title = pkg.get("youtube_title") or f"{topic['title'][:58]} #SleepStories #Shorts"
@@ -308,10 +342,10 @@ def main() -> None:
             f"#SleepStories #HistoryForSleep #NocturneAtlas #Shorts{ai_ht}"
         )
         tags = list(dict.fromkeys((pkg.get("tags") or []) + ["sleep stories", "history for sleep", "nocturne atlas", "shorts"]))
-        yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, None, privacy=args.privacy) if args.upload_youtube else ""
+        yt_url = _upload_to_youtube(video_mp4, yt_title, yt_desc, tags, None, privacy=args.privacy, publish_at_iso=publish_at_iso) if args.upload_youtube else ""
         if args.upload_youtube and TOKEN_FILE.is_file() and not yt_url:
             raise RuntimeError("Failed uploading Nocturnal Short to YouTube.")
-        _notify_telegram(yt_title, yt_url, "short", total_dur / 60.0)
+        _notify_telegram(yt_title, yt_url, "short", total_dur / 60.0, publish_at_iso=publish_at_iso)
 
     state.setdefault("used_titles", []).append(topic["title"])
     state["total_published"] = int(state.get("total_published", 0)) + 1

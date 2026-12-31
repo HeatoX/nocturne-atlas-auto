@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "long (Sleep Documentary 25-30m) o short (Nocturnal Short 60s)"
+        description: "long (Sleep Documentary ~45m w/ Dark Screen) o short (Nocturnal Short 32-38s)"
         required: false
         default: "short"
       title:
@@ -12,9 +12,13 @@ on:
         required: false
         default: ""
       upload_youtube:
-        description: "Subir automáticamente a @NocturneAtlas"
+        description: "Subir automáticamente a @NocturneAtlasWorld"
         required: false
         default: "true"
+      publish_now:
+        description: "Publicar inmediato sin esperar hora de dormir EE. UU."
+        required: false
+        default: "false"
 
 permissions:
   contents: write
@@ -64,7 +68,10 @@ jobs:
           MODE="${{ github.event.inputs.mode || 'short' }}"
           EXTRA=""
           if [ "${{ github.event.inputs.upload_youtube || 'true' }}" = "true" ]; then
-            EXTRA="--upload-youtube"
+            EXTRA="$EXTRA --upload-youtube"
+          fi
+          if [ "${{ github.event.inputs.publish_now || 'false' }}" = "true" ]; then
+            EXTRA="$EXTRA --publish-now"
           fi
           if [ -n "${{ github.event.inputs.title }}" ]; then
             python cloud_nocturne_runner.py --mode "$MODE" --title "${{ github.event.inputs.title }}" $EXTRA
@@ -76,5 +83,13 @@ jobs:
         run: |
           git config user.name "nocturne-atlas-bot"
           git config user.email "bot@nocturne-atlas.auto"
+          git config http.version HTTP/1.1
           git add -A brain/state.json docs/podcast.xml docs/episodes.json docs/audio || true
-          git diff --staged --quiet || (git commit -m "chore: update Nocturne Atlas state" && git pull --rebase --autostash origin main && git push)
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update Nocturne Atlas state"
+            for i in 1 2 3; do
+              git pull --rebase --autostash origin main && git push && break
+              echo "git push retry $i/3..."
+              sleep 5
+            done
+          fi
