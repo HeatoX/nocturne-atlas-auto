@@ -218,6 +218,30 @@
           "audio_ok": true
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "total_episodes": 14,
+      "shows": [
+        {
+          "name": "Nocturne Atlas",
+          "episodes": 5,
+          "rss_ok": true,
+          "audio_ok": true
+        },
+        {
+          "name": "Obsidian Mind",
+          "episodes": 5,
+          "rss_ok": true,
+          "audio_ok": true
+        },
+        {
+          "name": "Vitalis Lab",
+          "episodes": 4,
+          "rss_ok": true,
+          "audio_ok": true
+        }
+      ]
     }
   ]
 }
