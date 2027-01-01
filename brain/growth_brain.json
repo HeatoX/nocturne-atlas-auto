@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-31T01:04:27",
+  "updated_at": "2027-01-01T01:04:24",
   "channel": "NOCTURNE ATLAS",
   "subscribers": 1,
   "delta_subs": 0,
-  "total_views": 769,
-  "delta_views": 87,
-  "video_count": 19,
+  "total_views": 788,
+  "delta_views": 19,
+  "video_count": 22,
   "top_videos": [
     {
       "id": "4ge7BuJx6WY",
@@ -34,52 +34,52 @@
     "countries": [
       {
         "country": "US",
-        "views": 581,
-        "ret_pct": 46.5
+        "views": 660,
+        "ret_pct": 48.5
       }
     ],
     "traffic_sources": [
       {
         "source": "SHORTS",
-        "views": 552,
-        "ret_pct": 46.7
+        "views": 632,
+        "ret_pct": 48.7
       },
       {
         "source": "YT_SEARCH",
-        "views": 85,
+        "views": 88,
         "ret_pct": 42.8
       },
       {
         "source": "YT_OTHER_PAGE",
-        "views": 25,
-        "ret_pct": 57.8
+        "views": 26,
+        "ret_pct": 56.0
+      },
+      {
+        "source": "SUBSCRIBER",
+        "views": 8,
+        "ret_pct": 2.0
       },
       {
         "source": "RELATED_VIDEO",
-        "views": 7,
-        "ret_pct": 10.6
-      },
-      {
-        "source": "NO_LINK_OTHER",
-        "views": 6,
-        "ret_pct": 17.1
+        "views": 8,
+        "ret_pct": 24.1
       }
     ],
-    "avg_retention_pct": 33.1,
-    "watch_hours_28d": 3.8,
+    "avg_retention_pct": 37.9,
+    "watch_hours_28d": 4.8,
     "subs_gained_28d": 1,
-    "views_28d": 682
+    "views_28d": 769
   },
   "ai_recommendations": {
     "winning_title_formulas": [
-      "Inside a Silent [Lugar Histórico] #SleepStories #Shorts",
-      "The Quietest Night in [Civilización Antigüa] #SleepStories #Shorts",
-      "How [Personaje/Pueblo] Found Peace in the Dark #SleepStories #Shorts"
+      "Inside a Silent [Ubicación Histórica] #SleepStories #Shorts",
+      "The Quietest Night in [Civilización Antigua] #SleepStories #Shorts",
+      "Sleep in a [Lugar Legendario del Pasado] #SleepStories #Shorts"
     ],
     "thumbnail_guidelines": [
-      "Usar imágenes oscuras, atmosféricas y misteriosas de historia antigua o espacio profundo",
-      "Incluir texto mínimo, grande y de alto contraste en el centro para lectura rápida",
-      "Mantener una paleta de colores nocturna (azul oscuro, negro, tonos ámbar suaves)"
+      "Usar paleta de colores oscuros y nocturnos con iluminación cálida de antorchas o luz lunar.",
+      "Incluir elementos arquitectónicos reconocibles pero envueltos en bruma o penumbra.",
+      "Mantener un punto focal limpio y minimalista para destacar en pantallas móviles pequeñas."
     ],
     "recommended_hashtags": [
       "#SleepStories",
@@ -89,16 +89,16 @@
       "#NocturneAtlas"
     ],
     "topics_to_double_down": [
-      "Vidas cotidianas silenciosas en civilizaciones antiguas (Vikingos, Incas, Atenas)",
-      "Astronomía y misterios del espacio profundo para dormir",
-      "Filosofía estoica aplicada al descanso nocturno"
+      "Vidas cotidianas y refugios silenciosos de los vikingos",
+      "Arquitectura y refugios ocultos de los incas en Machu Picchu",
+      "Ambientes nocturnos y calma en la antigua Grecia y Atenas"
     ],
     "angles_to_avoid": [
-      "Batallas ruidosas o eventos bélicos estresantes",
-      "Narrativas rápidas que requieran demasiada atención cognitiva"
+      "Batallas épicas ruidosas o contenido de acción diurna no apto para dormir",
+      "Narrativas históricas demasiado complejas o cargadas de datos académicos rápidos"
     ],
     "estimated_monetization_date": "Dic 2028 – Feb 2029",
     "estimated_monthly_usd": "$320 – $560 USD/mes",
-    "daily_action_summary": "Publica 1 Short diario sobre historia silenciosa y responde comentarios en menos de 1 hora."
+    "daily_action_summary": "Publica 1 Short diario sobre refugios nocturnos antiguos manteniendo la retención sobre el 48%."
   }
 }
